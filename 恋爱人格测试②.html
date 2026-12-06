@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你是哪种系的人格 · 30题深度版</title>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #0d0d12;
+  color: #eaeaf2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  background-image: radial-gradient(circle at 20% 10%, rgba(120,90,255,0.13), transparent 45%),
+                    radial-gradient(circle at 85% 85%, rgba(255,90,150,0.10), transparent 45%);
+}
+.wrap { width: 100%; max-width: 480px; }
+
+/* 首页 */
+.cover { text-align: center; padding: 30px 0; }
+.cover h1 { font-size: 27px; letter-spacing: 2px; margin-bottom: 14px; font-weight: 700;
+  background: linear-gradient(120deg,#a78bfa,#f472b6,#60a5fa);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.cover p { color: #8b8b9e; font-size: 14px; line-height: 1.9; margin-bottom: 30px; }
+.btn {
+  display: block; width: 100%; padding: 16px;
+  border: none; border-radius: 16px; font-size: 16px; font-weight: 600;
+  background: linear-gradient(120deg,#7c5cff,#e04f9c);
+  color: #fff; cursor: pointer; letter-spacing: 1px;
+  box-shadow: 0 10px 30px rgba(124,92,255,0.3);
+  transition: transform .15s;
+}
+.btn:active { transform: scale(.97); }
+.btn.ghost { background: rgba(255,255,255,0.07); box-shadow:none; margin-top: 12px; }
+
+/* 答题 */
+.hidden { display: none !important; }
+.progress-wrap { margin-bottom: 26px; }
+.progress-top { display:flex; justify-content: space-between; font-size:12px; color:#7b7b92; margin-bottom:9px; }
+.progress-bar { height: 5px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow:hidden; }
+.progress-fill { height:100%; width:0%; border-radius:99px;
+  background: linear-gradient(90deg,#7c5cff,#e04f9c); transition: width .35s ease; }
+
+.q-text { font-size: 19px; line-height: 1.65; margin-bottom: 26px; font-weight: 600; min-height: 74px; }
+.opts { display: flex; flex-direction: column; gap: 12px; }
+.opt {
+  padding: 17px 18px; border-radius: 14px; background: rgba(255,255,255,0.045);
+  border: 1.5px solid rgba(255,255,255,0.07);
+  font-size: 15px; line-height: 1.5; cursor: pointer;
+  transition: all .18s ease; color:#dcdce8;
+}
+.opt:active { transform: scale(.985); }
+.opt.chosen { border-color: #9b7bff; background: rgba(155,123,255,0.16); color:#fff; }
+.fade-in { animation: fadeIn .3s ease; }
+@keyframes fadeIn { from{opacity:0; transform: translateY(8px);} to{opacity:1;transform:translateY(0);} }
+
+/* 结果页 */
+.result { animation: fadeIn .4s ease; }
+.res-tag { text-align:center; font-size:12px; letter-spacing:4px; color:#7b7b92; margin-bottom: 10px; }
+.res-name { text-align:center; font-size: 40px; font-weight: 800; letter-spacing: 3px; margin-bottom: 6px; }
+.res-sub { text-align:center; font-size:13px; color:#8b8b9e; margin-bottom: 30px; letter-spacing:1px; }
+
+/* 圆环 */
+.ring-wrap { display:flex; justify-content:center; margin-bottom: 30px; }
+.ring { position: relative; width: 170px; height: 170px; }
+.ring svg { transform: rotate(-90deg); }
+.ring-center {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+.ring-num { font-size: 38px; font-weight: 800; letter-spacing:-1px; }
+.ring-num small { font-size: 17px; font-weight: 600; margin-left:2px; }
+.ring-label { font-size: 12px; color:#8b8b9e; margin-top: 4px; letter-spacing:2px; }
+
+/* 维度条 */
+.dims { margin-bottom: 28px; }
+.dim { margin-bottom: 16px; }
+.dim-top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:7px; color:#c9c9da; }
+.dim-top b { font-weight:600; }
+.dim-bar { height: 7px; background: rgba(255,255,255,0.07); border-radius:99px; overflow:hidden; }
+.dim-fill { height:100%; border-radius:99px; width:0; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+
+/* 文案卡 */
+.card {
+  background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
+  border-radius: 16px; padding: 20px 18px; margin-bottom: 16px;
+}
+.card-t { font-size:12px; color:#7b7b92; letter-spacing:2px; margin-bottom: 11px; }
+.card-b { font-size:14.5px; line-height: 1.85; color:#cfcfdc; }
+.card-b em { color:#a78bfa; font-style: normal; font-weight:600; }
+
+.match {
+  display:flex; align-items:center; gap:12px;
+  background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
+  border-radius:16px; padding:16px; margin-bottom:16px;
+}
+.match-i { font-size:24px; }
+.match-t { font-size:13px; color:#7b7b92; margin-bottom:4px; letter-spacing:1px; }
+.match-v { font-size:16px; font-weight:700; }
+
+.footer-tip { text-align:center; font-size:11.5px; color:#5d5d72; line-height:1.8; margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首页 -->
+  <div class="cover" id="cover">
+    <h1>你是哪种系的人格</h1>
+    <p>30 道题 · 四维深度测量<br>测出你的温柔度、靠近度、锋锐度、稳定度<br>以及你属于哪种系</p>
+    <button class="btn" onclick="start()">开始测试</button>
+    <p class="footer-tip">凭第一反应作答，不要思考太久</p>
+  </div>
+
+  <!-- 答题区 -->
+  <div class="hidden" id="quiz">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="pText">第 1 / 30 题</span>
+        <span id="pPercent">3%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="pFill"></div></div>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="opts" id="opts"></div>
+  </div>
+
+  <!-- 结果区 -->
+  <div class="hidden" id="result">
+    <div id="capture">
+      <div class="res-tag" id="resTag">YOUR TYPE</div>
+      <div class="res-name" id="resName"></div>
+      <div class="res-sub" id="resSub"></div>
+
+      <div class="ring-wrap">
+        <div class="ring">
+          <svg width="170" height="170" viewBox="0 0 170 170">
+            <circle cx="85" cy="85" r="72" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="12"/>
+            <circle id="ringArc" cx="85" cy="85" r="72" fill="none" stroke="#a78bfa" stroke-width="12"
+              stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"
+              style="transition: stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1), stroke .5s;"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-num" id="ringNum">0<small>%</small></div>
+            <div class="ring-label" id="ringLabel">主维度</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dims" id="dims"></div>
+
+      <div class="card">
+        <div class="card-t">你的解读</div>
+        <div class="card-b" id="resDesc"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-t">你的隐藏特质</div>
+        <div class="card-b" id="resHidden"></div>
+      </div>
+
+      <div class="match">
+        <div class="match-i" id="matchIcon">✦</div>
+        <div>
+          <div class="match-t">和你最配的系</div>
+          <div class="match-v" id="matchVal"></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="restart()">重新测一次</button>
+    <button class="btn ghost" onclick="saveImage()">长按 / 点击保存结果图</button>
+    <p class="footer-tip">结果仅供娱乐参考</p>
+  </div>
+
+</div>
+
+<script>
+/* ============ 维度定义 ============ */
+// W 温柔度 / C 靠近度 / F 锋锐度 / S 稳定度
+const KEYS = [
+  {k:'W', name:'温柔度', color:'#f472b6', low:'冷冽', high:'柔软'},
+  {k:'C', name:'靠近度', color:'#60a5fa', low:'疏离', high:'黏人'},
+  {k:'F', name:'锋锐度', color:'#fb923c', low:'温吞', high:'硬气'},
+  {k:'S', name:'稳定度', color:'#34d399', low:'起伏', high:'沉稳'}
+];
+
+/* ============ 30 道题 ============ */
+/* 每题选项给 1-2 个维度加分（每选项满分基准 3 分） */
+const QS = [
+  {q:"朋友突然在你面前哭了，你的第一反应是——",
+   o:[{t:"什么都不说，先把纸巾递过去",s:{W:3,C:1}},
+      {t:"有点手足无措，站着看他",s:{S:1}},
+      {t:"问一句“谁惹的你”，想去问清楚",s:{F:3}}]},
+
+  {q:"一部很喜欢的电影，你会主动推荐给别人吗？",
+   o:[{t:"会，而且会追着问好不好看",s:{C:3}},
+      {t:"对方问起才说，不主动推荐",s:{W:1,S:2}},
+      {t:"自己看完就够了，别人的口味不重要",s:{S:3}}]},
+
+  {q:"群里有人说了一句让你不舒服的话，你会——",
+   o:[{t:"当场回一句，不憋着",s:{F:3,L:0}},
+      {t:"忍下来，过几天就忘了",s:{W:2,S:1}},
+      {t:"不回应，但记很久",s:{F:1,S:2}}]},
+
+  {q:"你更喜欢怎样的相处方式？",
+   o:[{t:"每天都聊，哪怕只说两句",s:{C:3}},
+      {t:"有事找，没事各过各的",s:{S:2}},
+      {t:"见面时聊得开，分开就不联络",s:{S:1,F:1}}]},
+
+  {q:"有人当面夸你好看，你会——",
+   o:[{t:"很自然地说谢谢",s:{C:2,S:1}},
+      {t:"有点不好意思，回夸对方",s:{W:3}},
+      {t:"“我知道。” ",s:{F:2,S:2}}]},
+
+  {q:"计划好的事突然被推翻，你的心情——",
+   o:[{t:"很难受，要缓很久",s:{S:-3}},
+      {t:"烦一会儿，然后重新想别的方案",s:{S:2}},
+      {t:"无所谓，本来也不爱按计划来",s:{F:2,S:-1}}]},
+
+  {q:"你会主动去了解一个不喜欢你的人的近况吗？",
+   o:[{t:"不会，他怎么样跟我没关系",s:{S:2,F:2}},
+      {t:"会，忍不住看两眼",s:{C:2,S:-2}},
+      {t:"不会，但我心里记着这事",s:{F:2}}]},
+
+  {q:"如果你被误会了，你会——",
+   o:[{t:"当场说清楚，不能背着这个",s:{F:3}},
+      {t:"看关系，重要的人就解释，不重要就算了",s:{S:2,W:1}},
+      {t:"不解释，时间会说明",s:{S:3}}]},
+
+  {q:"深夜一个人时，你更常做的是——",
+   o:[{t:"刷手机，找人说说话",s:{C:3}},
+      {t:"想事情，越想越多",s:{S:-2,W:1}},
+      {t:"安安静静待着，挺舒服",s:{S:3}}]},
+
+  {q:"有人说你“看起来不好接近”，你会——",
+   o:[{t:"笑一下，其实我也挺好聊的",s:{W:2,C:1}},
+      {t:"“对，我就是不好接近。”",s:{F:3}},
+      {t:"无所谓，反正是事实",s:{S:2}}]},
+
+  {q:"和别人一起吃饭，你会——",
+   o:[{t:"问大家吃什么，尽量照顾",s:{W:3}},
+      {t:"自己点自己的，谁爱点谁点",s:{S:1,F:1}},
+      {t:"有什么点什么，都行",s:{S:2}}]},
+
+  {q:"被夸奖时，你内心真实的反应——",
+   o:[{t:"有点高兴，会一直记得",s:{W:2,S:-1,C:1}},
+      {t:"嘴上说没什么，心里挺受用",s:{F:1,S:1}},
+      {t:"挺好的，但你也不会因此改变什么",s:{S:3}}]},
+
+  {q:"你会在意别人怎么评价你吗？",
+   o:[{t:"在意，会反复琢磨",s:{S:-3,W:1}},
+      {t:"在意一会儿，过了就算了",s:{S:1}},
+      {t:"不太在意，我自己的判断更准",s:{F:2,S:2}}]},
+
+  {q:"朋友很久没联系你，你会——",
+   o:[{t:"主动找他，问最近怎么了",s:{C:3,W:1}},
+      {t:"不找，等他想起来找我",s:{S:2,F:1}},
+      {t:"不会在意，各自有各自的事",s:{S:3}}]},
+
+  {q:"你生气的时候，表现是——",
+   o:[{t:"当场就炸，说完就过去",s:{F:3,S:-1}},
+      {t:"冷下来，很久不说话",s:{F:2,S:1}},
+      {t:"不太会生气，很难被点着",s:{S:3,W:1}}]},
+
+  {q:"关于“惊喜”这件事——",
+   o:[{t:"喜欢被安排惊喜，也喜欢给",s:{C:3}},
+      {t:"不喜欢，一切按预期最安心",s:{S:3}},
+      {t:"惊喜挺好，但别太麻烦",s:{S:1,F:1}}]},
+
+  {q:"你更害怕哪一件事？",
+   o:[{t:"被人疏远、被冷落",s:{C:2,S:-1}},
+      {t:"被人看穿、失去底气",s:{F:2,S:1}},
+      {t:"生活失去掌控",s:{S:2}}]},
+
+  {q:"有人当面说你错了，而你觉得没错——",
+   o:[{t:"直接顶回去",s:{F:3}},
+      {t:"先听完，之后再说我的想法",s:{W:1,S:2}},
+      {t:"算了，让他这么认为吧",s:{S:1,W:1}}]},
+
+  {q:"你对自己的评价更接近——",
+   o:[{t:"心软，看不得别人难受",s:{W:3}},
+      {t:"有脾气，但也不至于不讲理",s:{F:2,S:1}},
+      {t:"自我，不太被人影响",s:{S:3}}]},
+
+  {q:"如果一段关系让你很累，你会——",
+   o:[{t:"继续撑着，怕结束",s:{C:2,W:1,S:-2}},
+      {t:"冷处理，慢慢淡掉",s:{S:2,F:1}},
+      {t:"直接说清楚，断了",s:{F:3,S:1}}]},
+
+  {q:"你怎么对待自己讨厌的人？",
+   o:[{t:"避开，尽量不产生交集",s:{S:2}},
+      {t:"维持表面客气，心里清楚",s:{W:1,S:1,F:1}},
+      {t:"该怼就怼，藏不住",s:{F:3}}]},
+
+  {q:"一个人待着的时候，你觉得——",
+   o:[{t:"有点空，想有人在",s:{C:3,S:-1}},
+      {t:"挺好，正好清静",s:{S:3}},
+      {t:"看状态，有时候想找人说两句",s:{C:1}}]},
+
+  {q:"别人跟你诉苦的时候，你更常——",
+   o:[{t:"陪着他，让他说完",s:{W:3}},
+      {t:"帮他分析，找解决办法",s:{F:1,S:2}},
+      {t:"听着，不太会接话",s:{S:2}}]},
+
+  {q:"你答应别人的事，会——",
+   o:[{t:"一定做到，哪怕自己吃亏",s:{W:2,S:2}},
+      {t:"量力而为，做不到早说",s:{S:3}},
+      {t:"记在心里，但会有拖延",s:{S:-1,C:1}}]},
+
+  {q:"你讲话的方式更接近——",
+   o:[{t:"直接，不绕弯子",s:{F:3}},
+      {t:"先看对方的情绪再开口",s:{W:3}},
+      {t:"话不多，说重点",s:{S:2}}},
+
+  {q:"如果现在让你一个人去陌生城市生活——",
+   o:[{t:"有点慌，想有人陪着",s:{C:2,S:-2}},
+      {t:"行，反正我适应力强",s:{S:3}},
+      {t:"正好，走得越远越好",s:{F:2,S:1}}]},
+
+  {q:"你更在意别人记住你什么？",
+   o:[{t:"记得我对他的好",s:{W:3,C:1}},
+      {t:"记得我说过的话、做过的判断",s:{S:2,F:2}},
+      {t:"记不记得都无所谓",s:{S:3}}},
+
+  {q:"有人在你面前炫耀，你的反应——",
+   o:[{t:"顺着夸两句，让他高兴",s:{W:2,S:1}},
+      {t:"敷衍两句，心里门清",s:{S:2,F:1}},
+      {t:"忍不住噎他一句",s:{F:3}}]},
+
+  {q:"你更害怕哪种情绪？",
+   o:[{t:"孤独",s:{C:2}},
+      {t:"失控",s:{F:2,S:2}},
+      {t:"被误解",s:{W:2,S:1}}},
+
+  {q:"最后一道题：你希望自己在别人眼里是——",
+   o:[{t:"一个让人安心的人",s:{W:3,S:1}},
+      {t:"一个不好惹的人",s:{F:3}},
+      {t:"一个不用被定义的人",s:{S:2,F:1}}}]
+];
+
+/* ============ 六种人格 ============ */
+const RESULTS = {
+  '治愈系': {
+    color:'#f472b6',
+    sub:'靠近你就舒服，但你从不求人',
+    desc:'你是那种坐在旁边，别人的烦躁就会自己降下来的人。你不是天生好脾气，是<em>吃过太多难受，才学会对别人客气</em>。你不吵不闹，也不需要被哄，委屈都自己消化完了才说一句“没事”。',
+    hidden:'你不怕付出，你怕的是<em>付出之后，对方以为是理所当然</em>。',
+    match:'重力系'
+  },
+  '重力系': {
+    color:'#818cf8',
+    sub:'越喜欢谁，越沉得住',
+    desc:'你身上有种把人吸过去的沉静。你不太主动，但你在的地方，别人的视线会自己偏过来。<em>你越在意一个人，越显得无所谓</em>，因为你怕情绪漏出去，会被人拿住。',
+    hidden:'你忍得住话，但忍不住自己喜欢谁。',
+    match:'治愈系'
+  },
+  '清冷系': {
+    color:'#60a5fa',
+    sub:'不主动、不热情，但记得很牢',
+    desc:'你在人多的地方不显眼，但你记得住每个人说过的话。你不喜欢无意义的寒暄，<em>你只是把温度留给极小一圈人</em>。别人以为你冷，其实你只是挑。',
+    hidden:'你嘴上说算了，心里已经给对方打了分。',
+    match:'轻浮系'
+  },
+  '轻浮系': {
+    color:'#fbbf24',
+    sub:'嘴上没个正经，心里其实很清楚',
+    desc:'你把严肃的事都用玩笑摊开。别人以为你不走心，其实你<em>比谁都在意自己有没有被当真</em>。你的热闹是给别人的台阶，也是给自己的防线。',
+    hidden:'你怕的不是没人爱你，是有人爱了你之后又走。',
+    match:'藏锋系'
+  },
+  '野生系': {
+    color:'#fb923c',
+    sub:'不按规矩来，却活得比你我都痛快',
+    desc:'你受不了被安排。别人的好意你领，但路还是要自己走。<em>你的边界感很强，越界的人你一次就记一辈子</em>。你不是不好相处，是你只跟懂分寸的人相处。',
+    hidden:'你看起来很自由，其实心里有一条谁都不能碰的线。',
+    match:'清冷系'
+  },
+  '藏锋系': {
+    color:'#a78bfa',
+    sub:'看着软，底线像刀子',
+    desc:'你很会让人先放下戒备。你笑得很和气，话也说得顺耳，但<em>该翻脸的时候，你一句多余的话都没有</em>。你不是没脾气，是脾气只在关键处用一次。',
+    hidden:'你的温柔是真的，你的狠也是真的，切换只要一秒。',
+    match:'野生系'
+  }
+};
+
+/* ============ 逻辑 ============ */
+let idx = 0;
+let scores = {W:0,C:0,F:0,S:0};
+let maxScores = {W:0,C:0,F:0,S:0};
+
+// 计算每维度理论最高分
+(function initMax(){
+  QS.forEach(q=>{
+    let m = {W:0,C:0,F:0,S:0};
+    q.o.forEach(o=>{
+      for(let k in o.s){ if(o.s[k] > m[k]) m[k] = o.s[k]; }
+    });
+    for(let k in m) maxScores[k] += m[k];
+  });
+})();
+
+const $ = id => document.getElementById(id);
+
+function start(){
+  $('cover').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  idx = 0; scores = {W:0,C:0,F:0,S:0};
+  render();
+}
+
+function render(){
+  const q = QS[idx];
+  $('pText').textContent = `第 ${idx+1} / ${QS.length} 题`;
+  const pct = Math.round((idx)/QS.length*100);
+  $('pPercent').textContent = pct + '%';
+  $('pFill').style.width = pct + '%';
+
+  const qBox = $('qText');
+  qBox.textContent = q.q;
+  qBox.classList.remove('fade-in'); void qBox.offsetWidth; qBox.classList.add('fade-in');
+
+  const optBox = $('opts');
+  optBox.innerHTML = '';
+  q.o.forEach((o,i)=>{
+    const d = document.createElement('div');
+    d.className = 'opt';
+    d.textContent = o.t;
+    d.onclick = ()=> pick(i, d);
+    optBox.appendChild(d);
+  });
+}
+
+function pick(i, el){
+  const q = QS[idx];
+  const old = document.querySelector('.opt.chosen');
+  if(old) old.classList.remove('chosen');
+  el.classList.add('chosen');
+
+  setTimeout(()=>{
+    for(let k in q.o[i].s){
+      const key = k;
+      if(scores[key] !== undefined) scores[key] += q.o[i].s[k];
+    }
+    idx++;
+    if(idx < QS.length){ render(); }
+    else { showResult(); }
+  }, 190);
+}
+
+function showResult(){
+  $('quiz').classList.add('hidden');
+  $('result').classList.remove('hidden');
+
+  // 百分比
+  const pct = {};
+  KEYS.forEach(k=>{
+    let v = maxScores[k.k] > 0 ? scores[k.k]/maxScores[k.k] : 0;
+    v = Math.max(0, Math.min(1, v));
+    // 映射到 20~100 区间，避免出现 0% 太难看
+    pct[k.k] = Math.round(20 + v*80);
+  });
+
+  // 找主维度
+  let mainK = 'W', mainV = -1;
+  KEYS.forEach(k=>{ if(pct[k.k] > mainV){ mainV = pct[k.k]; mainK = k.k; } });
+
+  // 判定人格
+  const type = judge(pct);
+  const R = RESULTS[type];
+
+  $('resName').textContent = type;
+  $('resName').style.color = R.color;
+  $('resName').style.textShadow = `0 0 40px ${R.color}55`;
+  $('resSub').textContent = R.sub;
+  $('resTag').style.color = R.color;
+
+  // 圆环
+  const circleLen = 2 * Math.PI * 72;
+  $('ringArc').style.stroke = R.color;
+  $('ringArc').style.strokeDasharray = circleLen;
+  $('ringArc').style.strokeDashoffset = circleLen;
+  setTimeout(()=>{
+    $('ringArc').style.strokeDashoffset = circleLen * (1 - mainV/100);
+  }, 120);
+  $('ringNum').innerHTML = '0<small>%</small>';
+  $('ringNum').style.color = R.color;
+  animateNum($('ringNum'), mainV);
+
+  const mainName = KEYS.find(k=>k.k===mainK).name;
+  $('ringLabel').textContent = mainName;
+
+  // 维度条
+  const dimsBox = $('dims');
+  dimsBox.innerHTML = '';
+  KEYS.forEach(k=>{
+    const d = document.createElement('div');
+    d.className = 'dim';
+    d.innerHTML = `
+      <div class="dim-top"><span>${k.name}</span><b style="color:${k.color}">${pct[k.k]}%</b></div>
+      <div class="dim-bar"><div class="dim-fill" style="background:${k.color}"></div></div>`;
+    dimsBox.appendChild(d);
+    const fill = d.querySelector('.dim-fill');
+    setTimeout(()=>{ fill.style.width = pct[k.k] + '%'; }, 200);
+  });
+
+  $('resDesc').innerHTML = R.desc;
+  $('resHidden').innerHTML = R.hidden;
+  $('matchVal').textContent = R.match;
+  $('matchVal').style.color = RESULTS[R.match].color;
+  $('matchIcon').textContent = '✦';
+  $('matchIcon').style.color = RESULTS[R.match].color;
+}
+
+function animateNum(el, target){
+  let cur = 0;
+  const step = target / 24;
+  const timer = setInterval(()=>{
+    cur += step;
+    if(cur >= target){ cur = target; clearInterval(timer); }
+    el.innerHTML = Math.round(cur) + '<small>%</small>';
+  }, 24);
+}
+
+/* 判定逻辑：根据四维百分比落在哪套组合 */
+function judge(p){
+  const W=p.W, C=p.C, F=p.F, S=p.S;
+  // 计算六种人格的匹配度
+  const score = {
+    '治愈系': W*1.4 + C*0.9 + S*0.3 - F*0.6,
+    '重力系': S*1.3 + W*0.6 - C*0.8 + F*0.2,
+    '清冷系': S*1.1 + (100-C)*0.9 + (100-W)*0.7 - F*0.3,
+    '轻浮系': C*1.2 + (100-S)*1.1 - W*0.4,
+    '野生系': F*1.3 + (100-S)*0.7 + (100-W)*0.5,
+    '藏锋系': F*0.9 + W*0.8 + S*0.8 - Math.abs(C-55)*0.4
+  };
+  let best='治愈系', bestV=-1e9;
+  for(let k in score){ if(score[k] > bestV){ bestV=score[k]; best=k; } }
+  return best;
+}
+
+function restart(){
+  $('result').classList.add('hidden');
+  $('cover').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+/* 保存图片 */
+function saveImage(){
+  const node = $('capture');
+  if(typeof html2canvas === 'undefined'){
+    alert('图片组件没加载成功，请检查网络后重新打开本页');
+    return;
+  }
+  html2canvas(node, {
+    backgroundColor:'#0d0d12',
+    scale: 2,
+    useCORS: true
+  }).then(canvas=>{
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '你是哪种系的人格.png';
+    a.click();
+    // 手机端兜底：新窗口打开图片，让用户长按保存
+    setTimeout(()=>{
+      const w = window.open('', '_blank');
+      if(w){ w.document.write('<body style="margin:0;background:#000;display:flex;align-items:center;justify-content:center"><img src="'+url+'" style="max-width:100%"><p style="color:#888;font-family:sans-serif;font-size:14px;text-align:center;padding:10px">长按图片 → 保存到相册</p></body>'); }
+    }, 300);
+  }).catch(()=>{
+    alert('保存失败，可直接截图保存');
+  });
+}
+</script>
+</body>
+</html>
