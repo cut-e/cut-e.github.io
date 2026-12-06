@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你是哪种系的人格</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:#12131a;
+    color:#e8e8ee;
+    min-height:100vh;
+    padding:24px 18px 60px;
+  }
+  .wrap { max-width:520px; margin:0 auto; }
+  .title { font-size:22px; font-weight:700; text-align:center; margin-bottom:6px; letter-spacing:1px; }
+  .sub { font-size:13px; color:#8a8a9a; text-align:center; margin-bottom:24px; }
+  .bar { height:4px; background:#24252f; border-radius:2px; overflow:hidden; margin-bottom:22px; }
+  .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#7c6cf6,#48c6ef); transition:width .3s; }
+  .qnum { font-size:12px; color:#7c6cf6; margin-bottom:10px; letter-spacing:1px; }
+  .qtext { font-size:17px; line-height:1.6; margin-bottom:20px; font-weight:600; }
+  .opt {
+    background:#1c1d26; border:1px solid #2a2b38; border-radius:12px;
+    padding:15px 16px; margin-bottom:12px; font-size:15px; line-height:1.5;
+    cursor:pointer; transition:.18s;
+  }
+  .opt:active { background:#262838; }
+  .opt.sel { border-color:#7c6cf6; background:#221f3a; }
+  .res-box { text-align:center; padding-top:30px; }
+  .res-tag { font-size:12px; color:#8a8a9a; letter-spacing:2px; margin-bottom:12px; }
+  .res-name { font-size:34px; font-weight:800; margin-bottom:20px;
+    background:linear-gradient(90deg,#7c6cf6,#48c6ef);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .res-desc { font-size:15px; line-height:1.85; color:#c2c3d0; text-align:left;
+    background:#1c1d26; border-radius:14px; padding:20px 18px; margin-bottom:22px; }
+  .btn { display:block; width:100%; padding:15px; border:none; border-radius:12px;
+    background:linear-gradient(90deg,#7c6cf6,#48c6ef); color:#fff; font-size:16px;
+    font-weight:600; cursor:pointer; }
+  .tip { font-size:12px; color:#6a6b7a; text-align:center; margin-top:16px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="app"></div>
+</div>
+
+<script>
+// ====== 12 道题，每题 3 个选项，每个选项给某几档加分 ======
+const questions = [
+  { q:"和陌生人待在一个屋里，你最常做的是：",
+    a:[["低头看手机，等他自己开口","轻浮","清冷"],["随口找个话题，气氛不能僵","治愈","轻浮"],["不看他，但他在做什么我都知道","藏锋","重力"]] },
+  { q:"喜欢一个人，你会：",
+    a:[["逗他、怼他，越喜欢越嘴上不饶人","轻浮","野生"],["什么都不说，把人记在心里","重力","清冷"],["在他需要的时候刚好出现","治愈","藏锋"]] },
+  { q:"被人当众说错，你：",
+    a:[["笑着怼回去，一点不吃亏","轻浮","野生"],["不解释，事后自己认","清冷","重力"],["顺着台阶下，心里记着","藏锋","治愈"]] },
+  { q:"半夜刷到一条很戳心的内容，你会：",
+    a:[["立刻发给某个人","治愈","轻浮"],["存下来，谁都不给看","重力","藏锋"],["截图，然后继续刷","清冷","野生"]] },
+  { q:"你的朋友圈，别人看到的是：",
+    a:[["天天有动静，但看不出真实情绪","轻浮","藏锋"],["一年发两条，都很认真","清冷","重力"],["乱七八糟什么都发","野生","治愈"]] },
+  { q:"有人越过你的底线，你会：",
+    a:[["当场翻脸，不留情面","野生","重力"],["笑着说没事，然后彻底断掉","藏锋","清冷"],["先退一步，看他还敢不敢","治愈","轻浮"]] },
+  { q:"你最怕别人说你：",
+    a:[["不认真","轻浮","野生"],["太冷、不好接近","清冷","重力"],["太好说话","治愈","藏锋"]] },
+  { q:"一段关系里，你更在意：",
+    a:[["有没有意思，别无聊","轻浮","野生"],["对方是不是真的懂我","重力","清冷"],["相处起来累不累","治愈","藏锋"]] },
+  { q:"被误会的时候，你：",
+    a:[["懒得解释，误会就误会","清冷","野生"],["会解释，但只解释一次","藏锋","重力"],["怕对方难受，先说没事","治愈","轻浮"]] },
+  { q:"你真正在意一个人时，表现是：",
+    a:[["话变多，故意找茬","轻浮","野生"],["话变少，眼睛一直跟着","重力","藏锋"],["什么都替他想好","治愈","清冷"]] },
+  { q:"在朋友堆里，你通常是：",
+    a:[["最能闹那个","轻浮","野生"],["坐在旁边听，偶尔一句冷的","清冷","重力"],["张罗事、顾着每个人","治愈","藏锋"]] },
+  { q:"如果现在就能选，你想成为：",
+    a:[["谁都不敢小看的人","藏锋","重力"],["谁都想靠近的人","治愈","清冷"],["谁也管不了的人","野生","轻浮"]] }
+];
+
+// ====== 6 种人格结果 ======
+const results = {
+  "轻浮系": "嘴上没一句正经的，别人以为你什么都不在乎。其实你比谁都看得清，只是不愿意把心事摊给所有人看。你用玩笑当盾牌，用不正经挡掉那些想问又不敢问的话。有人真能穿过这层皮，你会比谁都认真。",
+  "重力系": "你不会喊，也不会追。喜欢一个人，是安安静静地把对方放进心里最沉的那块地方。你不轻易动，但一动就压得很实。别人以为你冷，其实你只是不想让任何人知道，你的心一直朝一个方向坠。",
+  "清冷系": "不主动、不热络、不解释。你不缺情绪，只是不爱表现。你把在意藏得很深，深到连你自己都很少拿出来看。可你记得每句话、每个日子、每件小事——你不动声色，但你从不遗忘。",
+  "治愈系": "靠近你的人都会慢慢松下来。你习惯先照顾别人的情绪，习惯说“没事”，习惯把自己放在最后。你很少求人，因为你觉得麻烦别人是一件很重的事。可你忘了——你也值得被人接住。",
+  "野生系": "你不按规矩来，也从不管别人怎么说。你活得比大多数人痛快，因为你不肯把日子过成别人期待的样子。你的自由是硬的，不是软绵绵的那种。别人看你随性，其实你每一步都自己 decide。",
+  "藏锋系": "你看着温和，好说话，什么都退一步。但你的底线像刀，只要有人踩上去，你会立刻让人明白——你不是什么都能忍。你的锋利藏得很深，深到别人以为你是软的。那不是软，那是你懒得亮刀。"
+};
+
+const KEYS = ["轻浮系","重力系","清冷系","治愈系","野生系","藏锋系"];
+
+let cur = 0;
+let score = {};
+KEYS.forEach(k => score[k] = 0);
+
+const app = document.getElementById("app");
+
+function render() {
+  if (cur >= questions.length) return renderResult();
+  const item = questions[cur];
+  let html = '<div class="bar"><i style="width:' + (cur/questions.length*100) + '%"></i></div>';
+  html += '<div class="qnum">Q' + (cur+1) + ' / ' + questions.length + '</div>';
+  html += '<div class="qtext">' + item.q + '</div>';
+  item.a.forEach((opt, i) => {
+    html += '<div class="opt" data-i="' + i + '">' + opt[0] + '</div>';
+  });
+  app.innerHTML = html;
+  document.querySelectorAll(".opt").forEach(el => {
+    el.onclick = () => pick(parseInt(el.dataset.i));
+  });
+}
+
+function pick(i) {
+  const opt = questions[cur].a[i];
+  for (let j = 1; j < opt.length; j++) score[opt[j]] += 1;
+  document.querySelectorAll(".opt").forEach((e, k) => {
+    if (k === i) e.classList.add("sel");
+  });
+  setTimeout(() => { cur++; render(); }, 220);
+}
+
+function renderResult() {
+  let top = KEYS[0];
+  KEYS.forEach(k => { if (score[k] > score[top]) top = k; });
+  const html =
+    '<div class="res-box">' +
+    '<div class="res-tag">你的结果是</div>' +
+    '<div class="res-name">' + top + '</div>' +
+    '<div class="res-desc">' + results[top] + '</div>' +
+    '<button class="btn" onclick="location.reload()">重新测一次</button>' +
+    '<div class="tip">截图分享给那个最懂你的人</div>' +
+    '</div>';
+  app.innerHTML = html;
+}
+
+render();
+</script>
+</body>
+</html>
