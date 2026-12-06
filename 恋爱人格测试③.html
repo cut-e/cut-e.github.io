@@ -2,173 +2,101 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>深层系人格深度测量 · 30题</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深层系人格测量</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-body {
-  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  background-color: #07070a;
-  background-image: 
-    radial-gradient(circle at 50% -20%, rgba(124,92,255,0.25) 0%, transparent 60%),
-    radial-gradient(circle at 10% 90%, rgba(224,79,156,0.15) 0%, transparent 50%),
-    radial-gradient(circle at 90% 80%, rgba(96,165,250,0.12) 0%, transparent 50%);
-  background-attachment: fixed;
-  color: #eaeaf2;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 40px 20px;
-  overflow-x: hidden;
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:radial-gradient(circle at 50% -20%,rgba(124,92,255,.25),transparent 60%),
+             radial-gradient(circle at 10% 90%,rgba(224,79,156,.15),transparent 50%),
+             #07070a;
+  background-attachment:fixed;color:#eaeaf2;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;padding:40px 20px;
 }
-.wrap { width: 100%; max-width: 440px; position: relative; }
-
-/* 动效 */
-@keyframes fadeUp { from{opacity:0; transform: translateY(15px);} to{opacity:1;transform:translateY(0);} }
-@keyframes pulseGlow { 0%,100%{box-shadow: 0 0 20px rgba(124,92,255,0.3);} 50%{box-shadow: 0 0 40px rgba(224,79,156,0.5);} }
-.hidden { display: none !important; }
-
-/* 卡片通用风格 */
-.glass-card {
-  background: rgba(20,20,28,0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 24px;
-  padding: 30px 24px;
-  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-}
-
-/* 首页 */
-.cover { text-align: center; animation: fadeUp .5s ease; }
-.cover-icon { font-size: 48px; margin-bottom: 16px; animation: pulseGlow 3s infinite; display:inline-block; border-radius:50%; }
-.cover h1 { font-size: 28px; letter-spacing: 2px; font-weight: 800; margin-bottom: 12px;
-  background: linear-gradient(120deg,#c4b5fd,#f9a8d4,#93c5fd);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.cover .subtitle { color: #9ca3af; font-size: 14px; line-height: 1.8; margin-bottom: 24px; }
-.cover-tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; }
-.tag { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 6px 14px; border-radius: 99px; font-size: 12px; color: #d1d5db; }
-
-.btn {
-  display: block; width: 100%; padding: 16px; border: none; border-radius: 16px; 
-  font-size: 16px; font-weight: 700; letter-spacing: 1.5px; cursor: pointer;
-  background: linear-gradient(135deg, #7c5cff, #e04f9c); color: #fff;
-  box-shadow: 0 8px 25px rgba(124,92,255,0.4); transition: all .2s;
-}
-.btn:active { transform: scale(.96); box-shadow: 0 4px 15px rgba(124,92,255,0.3); }
-
-/* 密码页 */
-.pwd-box { text-align: center; animation: fadeUp .4s ease; }
-.pwd-box h2 { font-size: 20px; margin-bottom: 10px; letter-spacing: 1px; }
-.pwd-box p { font-size: 12px; color: #888; margin-bottom: 30px; }
-.pwd-input {
-  width: 100%; text-align: center; font-size: 28px; letter-spacing: 10px;
-  padding: 14px; border-radius: 14px; background: rgba(0,0,0,0.3);
-  border: 1px solid rgba(255,255,255,0.1); color: #fff; margin-bottom: 20px;
-  font-weight: bold; outline: none;
-}
-.pwd-input:focus { border-color: #7c5cff; box-shadow: 0 0 15px rgba(124,92,255,0.2); }
-.post-arrow {
-  position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px;
-  background: linear-gradient(135deg, #7c5cff, #e04f9c); border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 5px 15px rgba(124,92,255,0.4);
-  opacity: 0; pointer-events: none; transition: all .4s;
-}
-.post-arrow.show { opacity: 1; pointer-events: auto; animation: fadeUp .5s ease; }
-
-/* 答题区 */
-.quiz-wrap { animation: fadeUp .4s ease; }
-.progress-wrap { margin-bottom: 30px; }
-.progress-top { display:flex; justify-content: space-between; font-size:12px; color:#9ca3af; margin-bottom:10px; letter-spacing: 1px; }
-.progress-bar { height: 6px; background: rgba(255,255,255,0.06); border-radius:99px; overflow:hidden; }
-.progress-fill { height:100%; width:0%; border-radius:99px; background: linear-gradient(90deg,#7c5cff,#e04f9c); transition: width .4s ease; }
-
-.q-text { font-size: 20px; line-height: 1.6; margin-bottom: 28px; font-weight: 700; min-height: 74px; }
-.opts { display: flex; flex-direction: column; gap: 14px; }
-.opt {
-  padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,0.03);
-  border: 1.5px solid rgba(255,255,255,0.08); font-size: 15px; line-height: 1.5;
-  cursor: pointer; transition: all .2s ease; color:#d1d5db;
-}
-.opt:active { transform: scale(.98); background: rgba(255,255,255,0.06); }
-.opt.chosen { border-color: #a78bfa; background: rgba(167,139,250,0.15); color:#fff; box-shadow: 0 0 15px rgba(167,139,250,0.15); }
-
-/* 结果页 */
-.result-wrap { animation: fadeUp .5s ease; padding-bottom: 30px; }
-.res-tag { text-align:center; font-size:12px; letter-spacing:4px; color:#6b7280; margin-bottom: 8px; font-weight: 600; }
-.res-name { text-align:center; font-size: 42px; font-weight: 800; letter-spacing: 4px; margin-bottom: 8px; }
-.res-sub { text-align:center; font-size:14px; color:#9ca3af; margin-bottom: 30px; letter-spacing:1px; }
-
-/* 圆环区 */
-.ring-wrap { display:flex; justify-content:center; margin-bottom: 35px; }
-.big-ring { position: relative; width: 180px; height: 180px; }
-.big-ring svg { transform: rotate(-90deg); }
-.ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.score-title { font-size: 12px; color:#9ca3af; margin-bottom: 5px; letter-spacing: 2px; }
-.score-num { font-size: 46px; font-weight: 800; letter-spacing:-1px; line-height: 1; }
-.score-num small { font-size: 18px; margin-left: 2px; }
-
-/* 维度区 */
-.dims { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px; padding: 20px; margin-bottom: 24px; }
-.dim { margin-bottom: 18px; }
-.dim:last-child { margin-bottom: 0; }
-.dim-top { display:flex; justify-content:space-between; font-size:14px; margin-bottom:9px; color:#e5e7eb; }
-.dim-top b { font-weight:700; }
-.dim-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius:99px; overflow:hidden; }
-.dim-fill { height:100%; border-radius:99px; width:0; transition: width 1s cubic-bezier(.2,.8,.2,1); }
-
-/* 文案卡 */
-.insight-box {
-  background: linear-gradient(135deg, rgba(124,92,255,0.1), rgba(224,79,156,0.05));
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 20px; padding: 24px; margin-bottom: 20px;
-}
-.insight-title { font-size:13px; color:#a78bfa; letter-spacing:2px; margin-bottom: 12px; font-weight: 600; }
-.insight-text { font-size:15px; line-height: 1.9; color:#d1d5db; }
-.insight-text em { color:#f9a8d4; font-style: normal; font-weight:600; }
-
-.match-box {
-  display:flex; align-items:center; gap:16px;
-  background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
-  border-radius:20px; padding:20px;
-}
-.match-icon { font-size:30px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
-.match-info { flex:1; }
-.match-label { font-size:12px; color:#9ca3af; margin-bottom:6px; letter-spacing:1px; }
-.match-val { font-size:18px; font-weight:800; letter-spacing: 1px; }
-
-.footer-tip { text-align:center; font-size:12px; color:#4b5563; margin-top: 25px; }
+.wrap{width:100%;max-width:440px;}
+.page{display:none;}
+.page.active{display:block;}
+.glass-card{background:rgba(20,20,28,.6);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:30px 24px;box-shadow:0 15px 40px rgba(0,0,0,.4);}
+.cover{text-align:center;}
+.cover-icon{font-size:48px;margin-bottom:16px;}
+.cover h1{font-size:28px;letter-spacing:2px;font-weight:800;margin-bottom:12px;
+  background:linear-gradient(120deg,#c4b5fd,#f9a8d4,#93c5fd);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.subtitle{color:#9ca3af;font-size:14px;line-height:1.8;margin-bottom:24px;}
+.cover-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:30px;}
+.tag{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:6px 14px;border-radius:99px;font-size:12px;color:#d1d5db;}
+.btn{display:block;width:100%;padding:16px;border:none;border-radius:16px;font-size:16px;font-weight:700;letter-spacing:1.5px;cursor:pointer;background:linear-gradient(135deg,#7c5cff,#e04f9c);color:#fff;box-shadow:0 8px 25px rgba(124,92,255,.4);}
+.btn:active{transform:scale(.96);}
+.pwd-box{text-align:center;}
+.pwd-box h2{font-size:20px;margin-bottom:10px;}
+.pwd-box p{font-size:12px;color:#888;margin-bottom:26px;}
+.pwd-input{width:100%;text-align:center;font-size:28px;letter-spacing:10px;padding:14px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);color:#fff;margin-bottom:16px;font-weight:bold;outline:none;}
+.pwd-err{color:#f87171;font-size:13px;margin-bottom:14px;min-height:18px;}
+.progress-wrap{margin-bottom:30px;}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;color:#9ca3af;margin-bottom:10px;}
+.progress-bar{height:6px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#e04f9c);transition:width .4s ease;}
+.q-text{font-size:20px;line-height:1.6;margin-bottom:28px;font-weight:700;min-height:74px;}
+.opts{display:flex;flex-direction:column;gap:14px;}
+.opt{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.03);border:1.5px solid rgba(255,255,255,.08);font-size:15px;line-height:1.5;cursor:pointer;transition:all .2s ease;color:#d1d5db;}
+.opt.chosen{border-color:#a78bfa;background:rgba(167,139,250,.15);color:#fff;}
+.res-tag{text-align:center;font-size:12px;letter-spacing:4px;color:#6b7280;margin-bottom:8px;}
+.res-name{text-align:center;font-size:42px;font-weight:800;letter-spacing:4px;margin-bottom:8px;}
+.res-sub{text-align:center;font-size:14px;color:#9ca3af;margin-bottom:30px;}
+.ring-wrap{display:flex;justify-content:center;margin-bottom:32px;}
+.big-ring{position:relative;width:180px;height:180px;}
+.big-ring svg{transform:rotate(-90deg);}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-title{font-size:12px;color:#9ca3af;margin-bottom:5px;}
+.score-num{font-size:46px;font-weight:800;line-height:1;}
+.score-num small{font-size:18px;}
+.dims{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:20px;padding:20px;margin-bottom:24px;}
+.dim{margin-bottom:18px;}
+.dim:last-child{margin-bottom:0;}
+.dim-top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:9px;color:#e5e7eb;}
+.dim-bar{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;}
+.dim-fill{height:100%;border-radius:99px;width:0;transition:width 1s ease;}
+.insight-box{background:linear-gradient(135deg,rgba(124,92,255,.1),rgba(224,79,156,.05));border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px;margin-bottom:20px;}
+.insight-title{font-size:13px;color:#a78bfa;letter-spacing:2px;margin-bottom:12px;font-weight:600;}
+.insight-text{font-size:15px;line-height:1.9;color:#d1d5db;}
+.insight-text em{color:#f9a8d4;font-style:normal;font-weight:600;}
+.match-box{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px;}
+.match-icon{font-size:30px;}
+.match-label{font-size:12px;color:#9ca3af;margin-bottom:6px;}
+.match-val{font-size:18px;font-weight:800;}
+.footer-tip{text-align:center;font-size:12px;color:#4b5563;margin-top:25px;}
 </style>
 </head>
 <body>
 
 <div class="wrap">
 
-  <!-- 1. 封面 -->
-  <div class="cover glass-card" id="pageCover">
-    <div class="cover-icon">✨</div>
-    <h1>深层系人格测量</h1>
-    <p class="subtitle">测出你隐藏的温柔度、靠近度<br>锋锐度与稳定度，找到你的系别</p>
-    <div class="cover-tags">
-      <span class="tag">30 道题</span>
-      <span class="tag">4 大维度</span>
-      <span class="tag">约 3 分钟</span>
+  <div class="page active" id="pageCover">
+    <div class="cover glass-card">
+      <div class="cover-icon">✨</div>
+      <h1>深层系人格测量</h1>
+      <p class="subtitle">测出你隐藏的温柔度、靠近度<br>锋锐度与稳定度，找到你的系别</p>
+      <div class="cover-tags">
+        <span class="tag">30 道题</span>
+        <span class="tag">4 大维度</span>
+        <span class="tag">约 3 分钟</span>
+      </div>
+      <button class="btn" id="btnStart">进入测试</button>
     </div>
-    <button class="btn" onclick="toPassword()">进入测试</button>
   </div>
 
-  <!-- 2. 密码页 -->
-  <div class="pwd-box glass-card hidden" id="pagePwd">
-    <h2>请输入访问密码</h2>
-    <p>此测试已加密，请输入 4 位密码</p>
-    <input type="tel" id="pwdInput" class="pwd-input" maxlength="4" placeholder="••••" autocomplete="off">
-    <button class="btn" onclick="checkPwd()">验证并开始</button>
+  <div class="page" id="pagePwd">
+    <div class="pwd-box glass-card">
+      <h2>请输入访问密码</h2>
+      <p>此测试已加密，请输入 4 位密码</p>
+      <input type="tel" id="pwdInput" class="pwd-input" maxlength="4" placeholder="••••">
+      <div class="pwd-err" id="pwdErr"></div>
+      <button class="btn" id="btnPwd">验证并开始</button>
+    </div>
   </div>
 
-  <!-- 3. 答题页 -->
-  <div class="quiz-wrap hidden" id="pageQuiz">
+  <div class="page" id="pageQuiz">
     <div class="progress-wrap">
       <div class="progress-top">
         <span id="pText">第 1 / 30 题</span>
@@ -178,35 +106,32 @@ body {
     </div>
     <div class="q-text" id="qText"></div>
     <div class="opts" id="opts"></div>
+    <button class="btn" id="btnNext" style="margin-top:26px;">下一题</button>
   </div>
 
-  <!-- 4. 结果页 -->
-  <div class="result-wrap hidden" id="pageResult">
-    <div class="glass-card" style="margin-bottom: 20px;">
-      <div class="res-tag" id="resTag">MATCH RESULT</div>
+  <div class="page" id="pageResult">
+    <div class="glass-card" style="margin-bottom:20px;">
+      <div class="res-tag">MATCH RESULT</div>
       <div class="res-name" id="resName"></div>
       <div class="res-sub" id="resSub"></div>
 
-      <!-- 综合评分圆环 -->
       <div class="ring-wrap">
         <div class="big-ring">
           <svg width="180" height="180" viewBox="0 0 180 180">
             <circle cx="90" cy="90" r="78" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14"/>
             <circle id="ringArc" cx="90" cy="90" r="78" fill="none" stroke="#a78bfa" stroke-width="14"
               stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490"
-              style="transition: stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1), stroke .5s;"/>
+              style="transition:stroke-dashoffset 1.2s ease;"/>
           </svg>
           <div class="ring-center">
             <div class="score-title">灵魂契合度</div>
-            <div class="score-num" id="scoreNum">0<small>%</small></div>
+            <div class="score-num"><span id="scoreNum">0</span><small>%</small></div>
           </div>
         </div>
       </div>
 
-      <!-- 维度条 -->
       <div class="dims" id="dims"></div>
 
-      <!-- 文案 -->
       <div class="insight-box">
         <div class="insight-title">深度解析</div>
         <div class="insight-text" id="resDesc"></div>
@@ -218,250 +143,259 @@ body {
       </div>
 
       <div class="match-box">
-        <div class="match-icon" id="matchIcon">✦</div>
-        <div class="match-info">
+        <div class="match-icon">✦</div>
+        <div>
           <div class="match-label">你的最佳拍档系</div>
           <div class="match-val" id="matchVal"></div>
         </div>
       </div>
     </div>
 
-    <button class="btn" onclick="restart()">重新测试</button>
+    <button class="btn" id="btnRestart">重新测试</button>
     <p class="footer-tip">结果仅供娱乐参考 · 如需保存请截图</p>
-    
-    <div class="post-arrow" id="postArrow" onclick="scrollTop()">↑</div>
   </div>
 
 </div>
 
 <script>
-// === 密码设置 ===
-const CORRECT_PWD = "3214";
+var CORRECT_PWD = "3214";
 
-const KEYS = [
+var KEYS = [
   {k:'W', name:'温柔度', color:'#f472b6'},
   {k:'C', name:'靠近度', color:'#60a5fa'},
   {k:'F', name:'锋锐度', color:'#fb923c'},
   {k:'S', name:'稳定度', color:'#34d399'}
 ];
 
-const QS = [
-  {q:"朋友突然在你面前哭了，你的第一反应是——", o:[{t:"什么都不说，先把纸巾递过去",s:{W:3,C:1}},{t:"有点手足无措，站着看他",s:{S:1}},{t:"问一句“谁惹的你”，想去问清楚",s:{F:3}}]},
-  {q:"一部很喜欢的电影，你会主动推荐给别人吗？", o:[{t:"会，而且会追着问好不好看",s:{C:3}},{t:"对方问起才说，不主动推荐",s:{W:1,S:2}},{t:"自己看完就够了，别人的口味不重要",s:{S:3}}]},
-  {q:"群里有人说了一句让你不舒服的话，你会——", o:[{t:"当场回一句，不憋着",s:{F:3}},{t:"忍下来，过几天就忘了",s:{W:2,S:1}},{t:"不回应，但记很久",s:{F:1,S:2}}]},
-  {q:"你更喜欢怎样的相处方式？", o:[{t:"每天都聊，哪怕只说两句",s:{C:3}},{t:"有事找，没事各过各的",s:{S:2}},{t:"见面时聊得开，分开就不联络",s:{S:1,F:1}}]},
-  {q:"有人当面夸你好看，你会——", o:[{t:"很自然地说谢谢",s:{C:2,S:1}},{t:"有点不好意思，回夸对方",s:{W:3}},{t:"“我知道。”",s:{F:2,S:2}}]},
-  {q:"计划好的事突然被推翻，你的心情——", o:[{t:"很难受，要缓很久",s:{S:-3}},{t:"烦一会儿，然后重新想别的方案",s:{S:2}},{t:"无所谓，本来也不爱按计划来",s:{F:2,S:-1}}]},
-  {q:"你会主动去了解一个不喜欢你的人的近况吗？", o:[{t:"不会，他怎么样跟我没关系",s:{S:2,F:2}},{t:"会，忍不住看两眼",s:{C:2,S:-2}},{t:"不会，但我心里记着这事",s:{F:2}}]},
-  {q:"如果你被误会了，你会——", o:[{t:"当场说清楚，不能背着这个",s:{F:3}},{t:"看关系，重要的人就解释，不重要就算了",s:{S:2,W:1}},{t:"不解释，时间会说明",s:{S:3}}]},
-  {q:"深夜一个人时，你更常做的是——", o:[{t:"刷手机，找人说说话",s:{C:3}},{t:"想事情，越想越多",s:{S:-2,W:1}},{t:"安安静静待着，挺舒服",s:{S:3}}]},
-  {q:"有人说你“看起来不好接近”，你会——", o:[{t:"笑一下，其实我也挺好聊的",s:{W:2,C:1}},{t:"“对，我就是不好接近。”",s:{F:3}},{t:"无所谓，反正是事实",s:{S:2}}]},
-  {q:"和别人一起吃饭，你会——", o:[{t:"问大家吃什么，尽量照顾",s:{W:3}},{t:"自己点自己的，谁爱点谁点",s:{S:1,F:1}},{t:"有什么点什么，都行",s:{S:2}}]},
-  {q:"被夸奖时，你内心真实的反应——", o:[{t:"有点高兴，会一直记得",s:{W:2,S:-1,C:1}},{t:"嘴上说没什么，心里挺受用",s:{F:1,S:1}},{t:"挺好的，但你也不会因此改变什么",s:{S:3}}]},
-  {q:"你会在意别人怎么评价你吗？", o:[{t:"在意，会反复琢磨",s:{S:-3,W:1}},{t:"在意一会儿，过了就算了",s:{S:1}},{t:"不太在意，我自己的判断更准",s:{F:2,S:2}}]},
-  {q:"朋友很久没联系你，你会——", o:[{t:"主动找他，问最近怎么了",s:{C:3,W:1}},{t:"不找，等他想起来找我",s:{S:2,F:1}},{t:"不会在意，各自有各自的事",s:{S:3}}]},
-  {q:"你生气的时候，表现是——", o:[{t:"当场就炸，说完就过去",s:{F:3,S:-1}},{t:"冷下来，很久不说话",s:{F:2,S:1}},{t:"不太会生气，很难被点着",s:{S:3,W:1}}]},
-  {q:"关于“惊喜”这件事——", o:[{t:"喜欢被安排惊喜，也喜欢给",s:{C:3}},{t:"不喜欢，一切按预期最安心",s:{S:3}},{t:"惊喜挺好，但别太麻烦",s:{S:1,F:1}}]},
-  {q:"你更害怕哪一件事？", o:[{t:"被人疏远、被冷落",s:{C:2,S:-1}},{t:"被人看穿、失去底气",s:{F:2,S:1}},{t:"生活失去掌控",s:{S:2}}]},
-  {q:"有人当面说你错了，而你觉得没错——", o:[{t:"直接顶回去",s:{F:3}},{t:"先听完，之后再说我的想法",s:{W:1,S:2}},{t:"算了，让他这么认为吧",s:{S:1,W:1}}]},
-  {q:"你对自己的评价更接近——", o:[{t:"心软，看不得别人难受",s:{W:3}},{t:"有脾气，但也不至于不讲理",s:{F:2,S:1}},{t:"自我，不太被人影响",s:{S:3}}]},
-  {q:"如果一段关系让你很累，你会——", o:[{t:"继续撑着，怕结束",s:{C:2,W:1,S:-2}},{t:"冷处理，慢慢淡掉",s:{S:2,F:1}},{t:"直接说清楚，断了",s:{F:3,S:1}}]},
-  {q:"你怎么对待自己讨厌的人？", o:[{t:"避开，尽量不产生交集",s:{S:2}},{t:"维持表面客气，心里清楚",s:{W:1,S:1,F:1}},{t:"该怼就怼，藏不住",s:{F:3}}]},
-  {q:"一个人待着的时候，你觉得——", o:[{t:"有点空，想有人在",s:{C:3,S:-1}},{t:"挺好，正好清静",s:{S:3}},{t:"看状态，有时候想找人说两句",s:{C:1}}]},
-  {q:"别人跟你诉苦的时候，你更常——", o:[{t:"陪着他，让他说完",s:{W:3}},{t:"帮他分析，找解决办法",s:{F:1,S:2}},{t:"听着，不太会接话",s:{S:2}}]},
-  {q:"你答应别人的事，会——", o:[{t:"一定做到，哪怕自己吃亏",s:{W:2,S:2}},{t:"量力而为，做不到早说",s:{S:3}},{t:"记在心里，但会有拖延",s:{S:-1,C:1}}]},
-  {q:"你讲话的方式更接近——", o:[{t:"直接，不绕弯子",s:{F:3}},{t:"先看对方的情绪再开口",s:{W:3}},{t:"话不多，说重点",s:{S:2}}]},
-  {q:"如果现在让你一个人去陌生城市生活——", o:[{t:"有点慌，想有人陪着",s:{C:2,S:-2}},{t:"行，反正我适应力强",s:{S:3}},{t:"正好，走得越远越好",s:{F:2,S:1}}]},
-  {q:"你更在意别人记住你什么？", o:[{t:"记得我对他的好",s:{W:3,C:1}},{t:"记得我说过的话、做过的判断",s:{S:2,F:2}},{t:"记不记得都无所谓",s:{S:3}}]},
-  {q:"有人在你面前炫耀，你的反应——", o:[{t:"顺着夸两句，让他高兴",s:{W:2,S:1}},{t:"敷衍两句，心里门清",s:{S:2,F:1}},{t:"忍不住噎他一句",s:{F:3}}]},
-  {q:"你更害怕哪种情绪？", o:[{t:"孤独",s:{C:2}},{t:"失控",s:{F:2,S:2}},{t:"被误解",s:{W:2,S:1}}]},
-  {q:"最后一道题：你希望自己在别人眼里是——", o:[{t:"一个让人安心的人",s:{W:3,S:1}},{t:"一个不好惹的人",s:{F:3}},{t:"一个不用被定义的人",s:{S:2,F:1}}]}
+var QS = [
+  {q:"朋友突然在你面前哭了，你的第一反应是——",o:[{t:"什么都不说，先把纸巾递过去",s:{W:3,C:1}},{t:"有点手足无措，站着看他",s:{S:1}},{t:"问一句“谁惹的你”，想去问清楚",s:{F:3}}]},
+  {q:"一部很喜欢的电影，你会主动推荐给别人吗？",o:[{t:"会，而且会追着问好不好看",s:{C:3}},{t:"对方问起才说，不主动推荐",s:{W:1,S:2}},{t:"自己看完就够了，别人的口味不重要",s:{S:3}}]},
+  {q:"群里有人说了一句让你不舒服的话，你会——",o:[{t:"当场回一句，不憋着",s:{F:3}},{t:"忍下来，过几天就忘了",s:{W:2,S:1}},{t:"不回应，但记很久",s:{F:1,S:2}}]},
+  {q:"你更喜欢怎样的相处方式？",o:[{t:"每天都聊，哪怕只说两句",s:{C:3}},{t:"有事找，没事各过各的",s:{S:2}},{t:"见面时聊得开，分开就不联络",s:{S:1,F:1}}]},
+  {q:"有人当面夸你好看，你会——",o:[{t:"很自然地说谢谢",s:{C:2,S:1}},{t:"有点不好意思，回夸对方",s:{W:3}},{t:"“我知道。”",s:{F:2,S:2}}]},
+  {q:"计划好的事突然被推翻，你的心情——",o:[{t:"很难受，要缓很久",s:{S:-3}},{t:"烦一会儿，然后重新想别的方案",s:{S:2}},{t:"无所谓，本来也不爱按计划来",s:{F:2,S:-1}}]},
+  {q:"你会主动去了解一个不喜欢你的人的近况吗？",o:[{t:"不会，他怎么样跟我没关系",s:{S:2,F:2}},{t:"会，忍不住看两眼",s:{C:2,S:-2}},{t:"不会，但我心里记着这事",s:{F:2}}]},
+  {q:"如果你被误会了，你会——",o:[{t:"当场说清楚，不能背着这个",s:{F:3}},{t:"看关系，重要的人就解释",s:{S:2,W:1}},{t:"不解释，时间会说明",s:{S:3}}]},
+  {q:"深夜一个人时，你更常做的是——",o:[{t:"刷手机，找人说说话",s:{C:3}},{t:"想事情，越想越多",s:{S:-2,W:1}},{t:"安安静静待着，挺舒服",s:{S:3}}]},
+  {q:"有人说你“看起来不好接近”，你会——",o:[{t:"笑一下，其实我也挺好聊的",s:{W:2,C:1}},{t:"“对，我就是不好接近。”",s:{F:3}},{t:"无所谓，反正是事实",s:{S:2}}]},
+  {q:"和别人一起吃饭，你会——",o:[{t:"问大家吃什么，尽量照顾",s:{W:3}},{t:"自己点自己的，谁爱点谁点",s:{S:1,F:1}},{t:"有什么点什么，都行",s:{S:2}}]},
+  {q:"被夸奖时，你内心真实的反应——",o:[{t:"有点高兴，会一直记得",s:{W:2,S:-1,C:1}},{t:"嘴上说没什么，心里挺受用",s:{F:1,S:1}},{t:"挺好的，但不会因此改变什么",s:{S:3}}]},
+  {q:"你会在意别人怎么评价你吗？",o:[{t:"在意，会反复琢磨",s:{S:-3,W:1}},{t:"在意一会儿，过了就算了",s:{S:1}},{t:"不太在意，我自己的判断更准",s:{F:2,S:2}}]},
+  {q:"朋友很久没联系你，你会——",o:[{t:"主动找他，问最近怎么了",s:{C:3,W:1}},{t:"不找，等他想起来找我",s:{S:2,F:1}},{t:"不会在意，各自有各自的事",s:{S:3}}]},
+  {q:"你生气的时候，表现是——",o:[{t:"当场就炸，说完就过去",s:{F:3,S:-1}},{t:"冷下来，很久不说话",s:{F:2,S:1}},{t:"不太会生气，很难被点着",s:{S:3,W:1}}]},
+  {q:"关于“惊喜”这件事——",o:[{t:"喜欢被安排惊喜，也喜欢给",s:{C:3}},{t:"不喜欢，一切按预期最安心",s:{S:3}},{t:"惊喜挺好，但别太麻烦",s:{S:1,F:1}}]},
+  {q:"你更害怕哪一件事？",o:[{t:"被人疏远、被冷落",s:{C:2,S:-1}},{t:"被人看穿、失去底气",s:{F:2,S:1}},{t:"生活失去掌控",s:{S:2}}]},
+  {q:"有人当面说你错了，而你觉得没错——",o:[{t:"直接顶回去",s:{F:3}},{t:"先听完，之后再说我的想法",s:{W:1,S:2}},{t:"算了，让他这么认为吧",s:{S:1,W:1}}]},
+  {q:"你对自己的评价更接近——",o:[{t:"心软，看不得别人难受",s:{W:3}},{t:"有脾气，但也不至于不讲理",s:{F:2,S:1}},{t:"自我，不太被人影响",s:{S:3}}]},
+  {q:"如果一段关系让你很累，你会——",o:[{t:"继续撑着，怕结束",s:{C:2,W:1,S:-2}},{t:"冷处理，慢慢淡掉",s:{S:2,F:1}},{t:"直接说清楚，断了",s:{F:3,S:1}}]},
+  {q:"你怎么对待自己讨厌的人？",o:[{t:"避开，尽量不产生交集",s:{S:2}},{t:"维持表面客气，心里清楚",s:{W:1,S:1,F:1}},{t:"该怼就怼，藏不住",s:{F:3}}]},
+  {q:"一个人待着的时候，你觉得——",o:[{t:"有点空，想有人在",s:{C:3,S:-1}},{t:"挺好，正好清静",s:{S:3}},{t:"看状态，有时候想找人说两句",s:{C:1}}]},
+  {q:"别人跟你诉苦的时候，你更常——",o:[{t:"陪着他，让他说完",s:{W:3}},{t:"帮他分析，找解决办法",s:{F:1,S:2}},{t:"听着，不太会接话",s:{S:2}}]},
+  {q:"你答应别人的事，会——",o:[{t:"一定做到，哪怕自己吃亏",s:{W:2,S:2}},{t:"量力而为，做不到早说",s:{S:3}},{t:"记在心里，但会有拖延",s:{S:-1,C:1}}]},
+  {q:"你讲话的方式更接近——",o:[{t:"直接，不绕弯子",s:{F:3}},{t:"先看对方的情绪再开口",s:{W:3}},{t:"话不多，说重点",s:{S:2}}]},
+  {q:"如果现在让你一个人去陌生城市生活——",o:[{t:"有点慌，想有人陪着",s:{C:2,S:-2}},{t:"行，反正我适应力强",s:{S:3}},{t:"正好，走得越远越好",s:{F:2,S:1}}]},
+  {q:"你更在意别人记住你什么？",o:[{t:"记得我对他的好",s:{W:3,C:1}},{t:"记得我说过的话、做过的判断",s:{S:2,F:2}},{t:"记不记得都无所谓",s:{S:3}}]},
+  {q:"有人在你面前炫耀，你的反应——",o:[{t:"顺着夸两句，让他高兴",s:{W:2,S:1}},{t:"敷衍两句，心里门清",s:{S:2,F:1}},{t:"忍不住噎他一句",s:{F:3}}]},
+  {q:"你更害怕哪种情绪？",o:[{t:"孤独",s:{C:2}},{t:"失控",s:{F:2,S:2}},{t:"被误解",s:{W:2,S:1}}]},
+  {q:"最后一道题：你希望自己在别人眼里是——",o:[{t:"一个让人安心的人",s:{W:3,S:1}},{t:"一个不好惹的人",s:{F:3}},{t:"一个不用被定义的人",s:{S:2,F:1}}]}
 ];
 
-const RESULTS = {
-  '治愈系': {
-    color:'#f472b6', sub:'靠近你就舒服，但你从不求人',
+var RESULTS = {
+  '治愈系':{color:'#f472b6',sub:'靠近你就舒服，但你从不求人',
     desc:'你是那种坐在旁边，别人的烦躁就会自己降下来的人。你不是天生好脾气，是<em>吃过太多难受，才学会对别人客气</em>。你不吵不闹，也不需要被哄，委屈都自己消化完了才说一句“没事”。',
-    hidden:'你不怕付出，你怕的是<em>付出之后，对方以为是理所当然</em>。', match:'重力系'
-  },
-  '重力系': {
-    color:'#818cf8', sub:'越喜欢谁，越沉得住',
+    hidden:'你不怕付出，你怕的是<em>付出之后，对方以为是理所当然</em>。',match:'重力系'},
+  '重力系':{color:'#818cf8',sub:'越喜欢谁，越沉得住',
     desc:'你身上有种把人吸过去的沉静。你不太主动，但你在的地方，别人的视线会自己偏过来。<em>你越在意一个人，越显得无所谓</em>，因为你怕情绪漏出去，会被人拿住。',
-    hidden:'你忍得住话，但忍不住自己喜欢谁。', match:'治愈系'
-  },
-  '清冷系': {
-    color:'#60a5fa', sub:'不主动、不热情，但记得很牢',
+    hidden:'你忍得住话，但忍不住自己喜欢谁。',match:'治愈系'},
+  '清冷系':{color:'#60a5fa',sub:'不主动、不热情，但记得很牢',
     desc:'你在人多的地方不显眼，但你记得住每个人说过的话。你不喜欢无意义的寒暄，<em>你只是把温度留给极小一圈人</em>。别人以为你冷，其实你只是挑。',
-    hidden:'你嘴上说算了，心里已经给对方打了分。', match:'轻浮系'
-  },
-  '轻浮系': {
-    color:'#fbbf24', sub:'嘴上没个正经，心里其实很清楚',
+    hidden:'你嘴上说算了，心里已经给对方打了分。',match:'轻浮系'},
+  '轻浮系':{color:'#fbbf24',sub:'嘴上没个正经，心里其实很清楚',
     desc:'你把严肃的事都用玩笑摊开。别人以为你不走心，其实你<em>比谁都在意自己有没有被当真</em>。你的热闹是给别人的台阶，也是给自己的防线。',
-    hidden:'你怕的不是没人爱你，是有人爱了你之后又走。', match:'藏锋系'
-  },
-  '野生系': {
-    color:'#fb923c', sub:'不按规矩来，却活得比你我都痛快',
+    hidden:'你怕的不是没人爱你，是有人爱了你之后又走。',match:'藏锋系'},
+  '野生系':{color:'#fb923c',sub:'不按规矩来，却活得比你我都痛快',
     desc:'你受不了被安排。别人的好意你领，但路还是要自己走。<em>你的边界感很强，越界的人你一次就记一辈子</em>。你不是不好相处，是你只跟懂分寸的人相处。',
-    hidden:'你看起来很自由，其实心里有一条谁都不能碰的线。', match:'清冷系'
-  },
-  '藏锋系': {
-    color:'#a78bfa', sub:'看着软，底线像刀子',
+    hidden:'你看起来很自由，其实心里有一条谁都不能碰的线。',match:'清冷系'},
+  '藏锋系':{color:'#a78bfa',sub:'看着软，底线像刀子',
     desc:'你很会让人先放下戒备。你笑得很和气，话也说得顺耳，但<em>该翻脸的时候，你一句多余的话都没有</em>。你不是没脾气，是脾气只在关键处用一次。',
-    hidden:'你的温柔是真的，你的狠也是真的，切换只要一秒。', match:'野生系'
-  }
+    hidden:'你的温柔是真的，你的狠也是真的，切换只要一秒。',match:'野生系'}
 };
 
-let idx = 0;
-let scores = {W:0,C:0,F:0,S:0};
-let maxScores = {W:0,C:0,F:0,S:0};
+var idx = 0;
+var curPick = null;
+var scores = {W:0,C:0,F:0,S:0};
 
-(function initMax(){
-  QS.forEach(function(q){
-    var m = {W:0,C:0,F:0,S:0};
-    q.o.forEach(function(o){ for(var k in o.s){ if(o.s[k] > m[k]) m[k] = o.s[k]; } });
-    for(var k in m) maxScores[k] += m[k];
-  });
-})();
+function el(id){ return document.getElementById(id); }
 
-function $(id){ return document.getElementById(id); }
+function showPage(id){
+  var ps = document.querySelectorAll('.page');
+  for(var i=0;i<ps.length;i++){ ps[i].classList.remove('active'); }
+  el(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function maxOf(){
+  var max = {W:0,C:0,F:0,S:0};
+  for(var i=0;i<QS.length;i++){
+    var o = QS[i].o;
+    for(var j=0;j<o.length;j++){
+      for(var k in o[j].s){
+        if(o[j].s[k] > (max[k]||0)){ max[k] = o[j].s[k]; }
+      }
+    }
+  }
+  return max;
+}
 
 function toPassword(){
-  $('pageCover').classList.add('hidden');
-  $('pagePwd').classList.remove('hidden');
-  setTimeout(function(){ $('pwdInput').focus(); }, 300);
+  el('pwdInput').value = '';
+  el('pwdErr').innerText = '';
+  showPage('pagePwd');
 }
 
 function checkPwd(){
-  var val = $('pwdInput').value;
-  if(val === CORRECT_PWD){
-    $('pagePwd').classList.add('hidden');
-    $('pageQuiz').classList.remove('hidden');
-    idx = 0; scores = {W:0,C:0,F:0,S:0};
+  var v = el('pwdInput').value.trim();
+  if(v === CORRECT_PWD){
+    idx = 0; curPick = null;
+    scores = {W:0,C:0,F:0,S:0};
+    showPage('pageQuiz');
     render();
-  } else {
-    alert("密码错误，请重新输入");
-    $('pwdInput').value = '';
+  }else{
+    el('pwdErr').innerText = '密码错误，请重新输入';
+    el('pwdInput').value = '';
   }
 }
 
 function render(){
   var q = QS[idx];
-  $('pText').textContent = '第 ' + (idx+1) + ' / ' + QS.length + ' 题';
-  var pct = Math.round(idx/QS.length*100);
-  $('pPercent').textContent = pct + '%';
-  $('pFill').style.width = pct + '%';
+  el('pText').innerText = '第 ' + (idx+1) + ' / ' + QS.length + ' 题';
+  var pct = Math.round(idx / QS.length * 100);
+  el('pPercent').innerText = pct + '%';
+  el('pFill').style.width = pct + '%';
+  el('qText').innerText = q.q;
 
-  var qBox = $('qText');
-  qBox.textContent = q.q;
-  
-  var optBox = $('opts');
-  optBox.innerHTML = '';
-  q.o.forEach(function(o,i){
-    var d = document.createElement('div');
-    d.className = 'opt';
-    d.textContent = o.t;
-    d.onclick = function(){ pick(i, d); };
-    optBox.appendChild(d);
-  });
+  var box = el('opts');
+  box.innerHTML = '';
+  curPick = null;
+
+  for(var i=0;i<q.o.length;i++){
+    (function(i){
+      var d = document.createElement('div');
+      d.className = 'opt';
+      d.innerText = q.o[i].t;
+      d.onclick = function(){
+        var all = box.querySelectorAll('.opt');
+        for(var j=0;j<all.length;j++){ all[j].classList.remove('chosen'); }
+        d.classList.add('chosen');
+        curPick = q.o[i].s;
+      };
+      box.appendChild(d);
+    })(i);
+  }
 }
 
-function pick(i, el){
-  var q = QS[idx];
-  var old = document.querySelector('.opt.chosen');
-  if(old) old.classList.remove('chosen');
-  el.classList.add('chosen');
-
-  setTimeout(function(){
-    for(var k in q.o[i].s){
-      if(scores[k] !== undefined) scores[k] += q.o[i].s[k];
-    }
-    idx++;
-    if(idx < QS.length){ render(); }
-    else { showResult(); }
-  }, 200);
-}
-
-function showResult(){
-  $('pageQuiz').classList.add('hidden');
-  $('pageResult').classList.remove('hidden');
-  window.scrollTo(0,0);
-
-  var pct = {};
-  var totalScore = 0;
-  KEYS.forEach(function(k){
-    var v = maxScores[k.k] > 0 ? scores[k.k]/maxScores[k.k] : 0;
-    v = Math.max(0, Math.min(1, v));
-    pct[k.k] = Math.round(20 + v*80);
-    totalScore += pct[k.k];
-  });
-  
-  // 综合契合度
-  var finalScore = Math.round(totalScore / 4);
-
-  var mainK = 'W', mainV = -1;
-  KEYS.forEach(function(k){ if(pct[k.k] > mainV){ mainV = pct[k.k]; mainK = k.k; } });
-
-  var type = judge(pct);
-  var R = RESULTS[type];
-
-  $('resName').textContent = type;
-  $('resName').style.color = R.color;
-  $('resName').style.textShadow = '0 0 40px ' + R.color + '55';
-  $('resSub').textContent = R.sub;
-  $('resTag').style.color = R.color;
-
-  // 圆环百分比动画
-  var circleLen = 2 * Math.PI * 78;
-  var arc = $('ringArc');
-  arc.style.stroke = R.color;
-  arc.style.strokeDasharray = circleLen;
-  arc.style.strokeDashoffset = circleLen;
-  setTimeout(function(){
-    arc.style.strokeDashoffset = circleLen * (1 - finalScore/100);
-  }, 120);
-
-  $('scoreNum').innerHTML = '0<small>%</small>';
-  $('scoreNum').style.color = R.color;
-  
-  var cur = 0;
-  var timer = setInterval(function(){
-    cur += (finalScore / 24);
-    if(cur >= finalScore){ cur = finalScore; clearInterval(timer); }
-    $('scoreNum').innerHTML = Math.round(cur) + '<small>%</small>';
-  }, 24);
-
-  // 维度条动画
-  var dimsBox = $('dims');
-  dimsBox.innerHTML = '';
-  KEYS.forEach(function(k){
-    var d = document.createElement('div');
-    d.className = 'dim';
-    d.innerHTML = '<div class="dim-top"><span>' + k.name + '</span><b style="color:' + k.color + '">' + pct[k.k] + '%</b></div>'
-                + '<div class="dim-bar"><div class="dim-fill" style="background:' + k.color + '"></div></div>';
-    dimsBox.appendChild(d);
-    
-    var fill = d.querySelector('.dim-fill');
-    setTimeout(function(){ fill.style.width = pct[k.k] + '%'; }, 200);
-  });
-
-  $('resDesc').innerHTML = R.desc;
-  $('resHidden').innerHTML = R.hidden;
-  $('matchVal').textContent = R.match;
-  $('matchVal').style.color = RESULTS[R.match].color;
-  $('matchIcon').style.color = RESULTS[R.match].color;
-
-  // 显示回顶箭头
-  setTimeout(function(){ $('postArrow').classList.add('show'); }, 1000);
+function next(){
+  if(!curPick){ return; }
+  for(var k in curPick){
+    scores[k] = (scores[k]||0) + curPick[k];
+  }
+  idx++;
+  if(idx >= QS.length){ showResult(); }
+  else{ render(); }
 }
 
 function judge(p){
   var W=p.W, C=p.C, F=p.F, S=p.S;
   var sc = {
     '治愈系': W*1.4 + C*0.9 + S*0.3 - F*0.6,
-    '重力系': S*1.3 + W*0.6 - C*0.8 + F*0.2,
-    '清冷系': S*1.1 + (100-C)*0.9 + (100-W)*0.7 - F*0.3,
-    '轻浮系': C*1.2 + (100-S)*1.1 - W*0.4,
+    '重力系': C*1.3 + S*0.9 + W*0.5 - F*0.4,
+    '清冷系': S*1.3 + F*0.6 - C*0.5,
+    '轻浮系': F*1.0 + C*0.8 - S*0.5,
     '野生系': F*1.3 + (100-S)*0.7 + (100-W)*0.5,
     '藏锋系': F*0.9 + W*0.8 + S*0.8 - Math.abs(C-55)*0.4
   };
-  var best = '治愈系', bestV = -1e
+  var best='治愈系', bv=-1e9;
+  for(var k in sc){ if(sc[k] > bv){ bv = sc[k]; best = k; } }
+  return best;
+}
+
+function showResult(){
+  var max = maxOf();
+  var p = {};
+  for(var i=0;i<KEYS.length;i++){
+    var k = KEYS[i].k;
+    var raw = scores[k]||0;
+    var m = max[k]||1;
+    var v = Math.round(raw / m * 100);
+    if(v < 6){ v = 6; }
+    if(v > 99){ v = 99; }
+    p[k] = v;
+  }
+
+  var sys = judge(p);
+  var r = RESULTS[sys];
+  var total = Math.round((p.W + p.C + p.F + p.S) / 4);
+
+  el('resName').innerText = sys;
+  el('resName').style.color = r.color;
+  el('resSub').innerText = r.sub;
+  el('resDesc').innerHTML = r.desc;
+  el('resHidden').innerHTML = r.hidden;
+  el('matchVal').innerText = r.match;
+  el('matchVal').style.color = RESULTS[r.match].color;
+
+  el('scoreNum').innerText = '0';
+  var st = null;
+  function step(t){
+    if(!st){ st = t; }
+    var prog = Math.min((t - st)/1200, 1);
+    el('scoreNum').innerText = Math.round(total * prog);
+    if(prog < 1){ requestAnimationFrame(step); }
+  }
+  requestAnimationFrame(step);
+
+  var r78 = 78;
+  var len = 2 * Math.PI * r78;
+  var arc = el('ringArc');
+  arc.style.stroke = r.color;
+  arc.style.strokeDasharray = len;
+  arc.style.strokeDashoffset = len;
+  setTimeout(function(){
+    arc.style.strokeDashoffset = len * (1 - total/100);
+  }, 80);
+
+  var dimBox = el('dims');
+  dimBox.innerHTML = '';
+  for(var j=0;j<KEYS.length;j++){
+    (function(key){
+      var v = p[key.k];
+      var row = document.createElement('div');
+      row.className = 'dim';
+      row.innerHTML = '<div class="dim-top"><span>' + key.name + '</span><span>' + v + '%</span></div>' +
+                      '<div class="dim-bar"><div class="dim-fill" style="background:' + key.color + '"></div></div>';
+      dimBox.appendChild(row);
+      setTimeout(function(){
+        row.querySelector('.dim-fill').style.width = v + '%';
+      }, 100);
+    })(KEYS[j]);
+  }
+
+  showPage('pageResult');
+}
+
+function restart(){
+  idx = 0; curPick = null;
+  scores = {W:0,C:0,F:0,S:0};
+  showPage('pageCover');
+}
+
+el('btnStart').onclick = toPassword;
+el('btnPwd').onclick = checkPwd;
+el('btnNext').onclick = next;
+el('btnRestart').onclick = restart;
+el('pwdInput').addEventListener('keydown', function(e){
+  if(e.key === 'Enter' || e.keyCode === 13){ checkPwd(); }
+});
+</script>
+</body>
+</html>
