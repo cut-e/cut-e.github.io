@@ -1,161 +1,164 @@
 <!DOCTYPE html>
-
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>恋爱人格深度测试</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 body{
   font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   background:radial-gradient(circle at 50% -20%,rgba(124,92,255,.22),transparent 60%),
-             radial-gradient(circle at 10% 90%,rgba(224,79,156,.12),transparent 50%),
-             #07070a;
-  background-attachment:fixed;color:#eaeaf2;min-height:100vh;
-  display:flex;flex-direction:column;align-items:center;padding:40px 20px;
+             radial-gradient(circle at 90% 100%,rgba(251,113,133,.15),transparent 55%),
+             #0a0a12;
+  color:#fff;min-height:100vh;display:flex;justify-content:center;
 }
-.wrap{width:100%;max-width:440px;}
-.page{display:none;}
+.wrap{width:100%;max-width:480px;padding:0 22px 60px;position:relative;}
+.page{display:none;animation:fade .45s ease;}
 .page.active{display:block;}
-.glass-card{background:rgba(20,20,28,.6);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:30px 24px;box-shadow:0 15px 40px rgba(0,0,0,.4);}
-.cover{text-align:center;}
-.cover-icon{font-size:46px;margin-bottom:14px;}
-.cover h1{font-size:26px;letter-spacing:2px;font-weight:800;margin-bottom:14px;line-height:1.4;
-  background:linear-gradient(120deg,#c4b5fd,#f9a8d4,#93c5fd);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.subtitle{color:#9ca3af;font-size:14px;line-height:1.9;margin-bottom:24px;}
-.cover-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
-.tag{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:6px 14px;border-radius:99px;font-size:12px;color:#d1d5db;}
-.btn{display:block;width:100%;padding:16px;border:none;border-radius:16px;font-size:16px;font-weight:700;letter-spacing:1.5px;cursor:pointer;background:linear-gradient(135deg,#7c5cff,#e04f9c);color:#fff;box-shadow:0 8px 25px rgba(124,92,255,.4);}
-.btn:active{transform:scale(.96);}
-.pwd-box{text-align:center;}
-.pwd-box h2{font-size:20px;margin-bottom:10px;}
-.pwd-box p{font-size:12px;color:#888;margin-bottom:24px;}
-.pwd-input{width:100%;text-align:center;font-size:28px;letter-spacing:10px;padding:14px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);color:#fff;margin-bottom:14px;font-weight:bold;outline:none;}
-.pwd-err{color:#f87171;font-size:13px;margin-bottom:12px;min-height:18px;}
-.progress-wrap{margin-bottom:26px;}
-.progress-top{display:flex;justify-content:space-between;font-size:12px;color:#9ca3af;margin-bottom:10px;}
-.progress-bar{height:6px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;}
-.progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#e04f9c);transition:width .4s ease;}
-.q-text{font-size:19px;line-height:1.65;margin-bottom:24px;font-weight:700;min-height:64px;}
-.opts{display:flex;flex-direction:column;gap:12px;}
-.opt{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1.5px solid rgba(255,255,255,.08);font-size:15px;line-height:1.55;cursor:pointer;transition:all .18s ease;color:#d1d5db;}
-.opt.chosen{border-color:#a78bfa;background:rgba(167,139,250,.16);color:#fff;}
-.res-tag{text-align:center;font-size:12px;letter-spacing:4px;color:#6b7280;margin-bottom:10px;}
-.res-name{text-align:center;font-size:38px;font-weight:800;letter-spacing:3px;margin-bottom:10px;}
-.res-sub{text-align:center;font-size:14px;color:#9ca3af;margin-bottom:26px;line-height:1.7;}
-.radar-wrap{display:flex;justify-content:center;margin-bottom:22px;}
-.total-box{text-align:center;margin-bottom:26px;}
-.total-label{font-size:12px;color:#9ca3af;letter-spacing:2px;margin-bottom:8px;}
-.total-num{font-size:44px;font-weight:800;line-height:1;}
-.total-num span{font-size:19px;color:#9ca3af;font-weight:600;}
-.total-desc{font-size:12px;color:#6b7280;margin-top:10px;line-height:1.6;}
-.two-box{display:flex;gap:12px;margin-bottom:20px;}
-.mini-card{flex:1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px 14px;}
-.mini-title{font-size:12px;letter-spacing:1px;margin-bottom:12px;font-weight:700;}
-.mini-row{display:flex;justify-content:space-between;font-size:12.5px;color:#cbd5e1;margin-bottom:7px;}
-.mini-row b{font-weight:700;}
-.insight-box{background:linear-gradient(135deg,rgba(124,92,255,.1),rgba(224,79,156,.05));border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:22px;margin-bottom:18px;}
-.insight-title{font-size:13px;color:#a78bfa;letter-spacing:2px;margin-bottom:12px;font-weight:600;}
-.insight-text{font-size:14.5px;line-height:1.95;color:#d1d5db;}
-.insight-text em{color:#f9a8d4;font-style:normal;font-weight:600;}
-.match-box{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:18px 20px;}
-.match-icon{font-size:28px;}
-.match-label{font-size:12px;color:#9ca3af;margin-bottom:6px;}
-.match-val{font-size:17px;font-weight:800;}
-.footer-tip{text-align:center;font-size:12px;color:#4b5563;margin-top:24px;line-height:1.7;}
+@keyframes fade{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* 封面 */
+#pageCover{padding-top:90px;text-align:center;}
+.badge{display:inline-block;font-size:12px;letter-spacing:2px;color:#c4b5fd;
+  border:1px solid rgba(196,181,253,.35);border-radius:20px;padding:6px 16px;margin-bottom:28px;}
+.cover-title{font-size:34px;font-weight:800;line-height:1.35;letter-spacing:1px;}
+.cover-title span{color:#fb7185;}
+.cover-sub{margin-top:20px;font-size:14px;color:#8b8b9e;line-height:1.9;}
+.cover-meta{margin-top:40px;font-size:12px;color:#5c5c70;letter-spacing:1px;}
+.btn-main{
+  margin-top:46px;width:100%;padding:17px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,#fb7185,#c084fc);color:#fff;
+  font-size:17px;font-weight:700;letter-spacing:2px;cursor:pointer;
+  box-shadow:0 10px 30px rgba(251,113,133,.28);
+}
+.btn-main:active{transform:scale(.98);opacity:.9;}
+
+/* 密码页 */
+#pagePwd{padding-top:140px;text-align:center;}
+.pwd-title{font-size:22px;font-weight:700;margin-bottom:12px;}
+.pwd-tip{font-size:13px;color:#78788c;margin-bottom:36px;}
+#pwdInput{
+  width:100%;padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);color:#fff;font-size:22px;text-align:center;
+  letter-spacing:10px;outline:none;
+}
+#pwdInput:focus{border-color:rgba(251,113,133,.6);}
+.pwd-err{height:22px;color:#fb7185;font-size:13px;margin-top:14px;}
+
+/* 答题页 */
+#pageQuiz{padding-top:26px;}
+.q-head{display:flex;justify-content:space-between;font-size:12px;color:#78788c;margin-bottom:10px;}
+.q-bar-bg{height:4px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;}
+#qBar{height:100%;width:0;background:linear-gradient(90deg,#fb7185,#c084fc);
+  border-radius:4px;transition:width .35s ease;}
+#qText{font-size:20px;font-weight:700;line-height:1.7;margin:34px 0 30px;min-height:68px;}
+#qOptions{display:flex;flex-direction:column;gap:12px;}
+.opt{
+  padding:16px 18px;border-radius:14px;font-size:15px;line-height:1.6;cursor:pointer;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+  color:#d4d4e0;transition:all .2s;
+}
+.opt:active{transform:scale(.985);}
+.opt.chosen{background:rgba(251,113,133,.14);border-color:#fb7185;color:#fff;font-weight:600;}
+#btnNext{
+  margin-top:30px;width:100%;padding:16px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,#fb7185,#c084fc);color:#fff;font-size:16px;
+  font-weight:700;letter-spacing:2px;cursor:pointer;opacity:.35;pointer-events:none;transition:opacity .25s;
+}
+#btnNext.ready{opacity:1;pointer-events:auto;}
+
+/* 结果页 */
+#pageResult{padding-top:40px;}
+.res-name{font-size:30px;font-weight:800;text-align:center;letter-spacing:2px;}
+.res-tag{text-align:center;font-size:13px;color:#fb7185;margin-top:10px;letter-spacing:1px;}
+.res-svg-box{display:flex;justify-content:center;margin:24px 0 8px;}
+.score-box{text-align:center;margin:14px 0 34px;}
+.score-label{font-size:12px;color:#78788c;letter-spacing:2px;margin-bottom:8px;}
+.score-num{font-size:44px;font-weight:800;color:#fb7185;line-height:1;}
+.score-num small{font-size:18px;color:#5c5c70;font-weight:600;}
+.dual{display:flex;gap:12px;margin-bottom:30px;}
+.mini-card{flex:1;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:16px 14px;}
+.mini-title{font-size:12px;letter-spacing:1px;margin-bottom:14px;font-weight:700;}
+.mini-title.good{color:#fb7185;}
+.mini-title.bad{color:#60a5fa;}
+.mini-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px;color:#9c9cb0;}
+.mini-row b{color:#fff;font-weight:700;}
+.sec-title{font-size:14px;font-weight:700;letter-spacing:1px;margin-bottom:14px;
+  padding-left:10px;border-left:3px solid #fb7185;line-height:1;}
+.sec-body{font-size:14px;line-height:2;color:#b0b0c0;margin-bottom:34px;}
+.hidden-card{background:rgba(251,113,133,.07);border:1px solid rgba(251,113,133,.2);
+  border-radius:16px;padding:20px;margin-bottom:30px;}
+.hidden-label{font-size:11px;color:#fb7185;letter-spacing:2px;margin-bottom:10px;}
+.hidden-text{font-size:14px;line-height:1.9;color:#e0d0d5;}
+#btnRestart{width:100%;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;
+  background:transparent;color:#a0a0b4;font-size:15px;font-weight:600;letter-spacing:2px;cursor:pointer;}
+.foot{text-align:center;font-size:11px;color:#43435a;margin-top:40px;letter-spacing:1px;}
 </style>
 </head>
 <body>
-
 <div class="wrap">
 
+  <!-- 封面 -->
   <div class="page active" id="pageCover">
-    <div class="cover glass-card">
-      <div class="cover-icon">🖤</div>
-      <h1>你在关系里<br>到底是什么人</h1>
-      <p class="subtitle">32 道题，把你在亲密关系里<br>愿意承认的、和不敢承认的，都测出来</p>
-      <div class="cover-tags">
-        <span class="tag">32 道题</span>
-        <span class="tag">8 大维度</span>
-        <span class="tag">约 4 分钟</span>
-      </div>
-      <button class="btn" id="btnStart">进入测试</button>
-    </div>
+    <div class="badge">DEEP · PERSONALITY</div>
+    <div class="cover-title">你在关系里<br>到底是<span>什么人</span></div>
+    <div class="cover-sub">32 道题，问的都不是你做了什么<br>而是你心里当时想了什么</div>
+    <div class="cover-meta">32 道题 · 8 大维度 · 约 4 分钟</div>
+    <button class="btn-main" id="btnStart">进入测试</button>
   </div>
 
+  <!-- 密码页 -->
   <div class="page" id="pagePwd">
-    <div class="pwd-box glass-card">
-      <h2>请输入访问密码</h2>
-      <p>此测试已加密，请输入 4 位密码</p>
-      <input type="tel" id="pwdInput" class="pwd-input" maxlength="4" placeholder="••••">
-      <div class="pwd-err" id="pwdErr"></div>
-      <button class="btn" id="btnPwd">验证并开始</button>
-    </div>
+    <div class="pwd-title">输入访问密码</div>
+    <div class="pwd-tip">密码 4 位数字</div>
+    <input id="pwdInput" type="tel" maxlength="4" inputmode="numeric" placeholder="····">
+    <div class="pwd-err" id="pwdErr"></div>
+    <button class="btn-main" id="btnPwd">确认</button>
   </div>
 
+  <!-- 答题页 -->
   <div class="page" id="pageQuiz">
-    <div class="progress-wrap">
-      <div class="progress-top">
-        <span id="pText">第 1 / 32 题</span>
-        <span id="pPercent">0%</span>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" id="pFill"></div></div>
+    <div class="q-head">
+      <span id="qIndex">01 / 32</span>
+      <span id="qPct">0%</span>
     </div>
-    <div class="q-text" id="qText"></div>
-    <div class="opts" id="opts"></div>
-    <button class="btn" id="btnNext" style="margin-top:24px;">下一题</button>
+    <div class="q-bar-bg"><div id="qBar"></div></div>
+    <div id="qText"></div>
+    <div id="qOptions"></div>
+    <button id="btnNext">下一题</button>
   </div>
 
+  <!-- 结果页 -->
   <div class="page" id="pageResult">
-    <div class="glass-card" style="margin-bottom:18px;">
-      <div class="res-tag">RELATIONSHIP PROFILE</div>
-      <div class="res-name" id="resName"></div>
-      <div class="res-sub" id="resSub"></div>
-
-      <div class="radar-wrap">
-        <svg id="radarSvg" width="330" height="330" viewBox="0 0 330 330"></svg>
+    <div class="res-name" id="resName"></div>
+    <div class="res-tag" id="resTag"></div>
+    <div class="res-svg-box" id="svgBox"></div>
+    <div class="score-box">
+      <div class="score-label">恋爱人格总分</div>
+      <div class="score-num" id="scoreNum">0<small> / 400</small></div>
+    </div>
+    <div class="dual">
+      <div class="mini-card">
+        <div class="mini-title good">优点 · 滋养</div>
+        <div id="goodRows"></div>
       </div>
-
-      <div class="total-box">
-        <div class="total-label">恋爱人格总分</div>
-        <div class="total-num"><span id="totalNum">0</span><span> / 400</span></div>
-        <div class="total-desc" id="totalDesc"></div>
-      </div>
-
-      <div class="two-box">
-        <div class="mini-card">
-          <div class="mini-title" style="color:#fb7185;">优点 · 滋养</div>
-          <div id="goodList"></div>
-        </div>
-        <div class="mini-card">
-          <div class="mini-title" style="color:#60a5fa;">缺点 · 消耗</div>
-          <div id="badList"></div>
-        </div>
-      </div>
-
-      <div class="insight-box">
-        <div class="insight-title">深度解析</div>
-        <div class="insight-text" id="resDesc"></div>
-      </div>
-
-      <div class="insight-box">
-        <div class="insight-title">隐藏特质</div>
-        <div class="insight-text" id="resHidden"></div>
-      </div>
-
-      <div class="match-box">
-        <div class="match-icon">✦</div>
-        <div>
-          <div class="match-label">你的最佳拍档系</div>
-          <div class="match-val" id="matchVal"></div>
-        </div>
+      <div class="mini-card">
+        <div class="mini-title bad">缺点 · 消耗</div>
+        <div id="badRows"></div>
       </div>
     </div>
-
-    <button class="btn" id="btnRestart">重新测试</button>
-    <p class="footer-tip">结果仅供娱乐 · 请勿当真<br>如需保存请自行截图</p>
+    <div class="sec-title">深度解析</div>
+    <div class="sec-body" id="resDesc"></div>
+    <div class="hidden-card">
+      <div class="hidden-label">HIDDEN PROFILE · 隐藏特质</div>
+      <div class="hidden-text" id="resHidden"></div>
+    </div>
+    <div class="sec-title">你的最佳拍档系</div>
+    <div class="sec-body" id="resMatch"></div>
+    <button id="btnRestart">重新测试</button>
+    <div class="foot">结果仅供娱乐 · 请勿当真 · 如需保存请自行截图</div>
   </div>
 
 </div>
@@ -175,224 +178,231 @@ var DIMS = [
 ];
 
 var QS = [
-{q:"对方夸你的时候，你心里第一反应是——",o:[
- {t:"他今天怎么突然这么客气",s:{DM:2,FJ:1}},
- {t:"是不是想让我做什么",s:{YY:2,DM:1}},
- {t:"那我就听进去了啊，多说点",s:{WN:2,ZY:1}},
- {t:"他是不是终于看懂我了",s:{PB:2,WN:1}}]},
+  {q:'你说了「我没事」的那次，心里是真的没事吗',
+   o:[{t:'没事，就是不想吵',           s:{ZY:1, WN:2}},
+      {t:'有事，等他后知后觉自己发现', s:{YY:3, FJ:2}},
+      {t:'有事，但我懒得解释',         s:{DM:3, LB:2}},
+      {t:'有事，已经想好怎么算账了',   s:{FJ:3, LB:2}}]},
 
-{q:"吵架之后，你能忍多久不说话？",o:[
- {t:"忍不了，半小时就找台阶",s:{PB:3,WN:1}},
- {t:"看对方，他先开口我就顺着",s:{PB:1,YY:1}},
- {t:"他不找我，我能一直不找",s:{LB:3,DM:1}},
- {t:"我不说话，但我会故意弄出点声音",s:{YY:3,LB:1}}]},
+  {q:'他手机响了，你先看他的脸还是先看手机',
+   o:[{t:'看脸，我信他',               s:{ZY:3, WN:1}},
+      {t:'看手机，好奇是谁',           s:{YY:1, DM:1}},
+      {t:'什么都不看，心里默默记了一笔', s:{FJ:3}},
+      {t:'直接问，问到他烦',           s:{LB:2, ZY:2}}]},
 
-{q:"深夜一个人时，你翻过前任的动态吗？",o:[
- {t:"没翻过，过去了就是过去了",s:{ZY:1,DM:2}},
- {t:"翻过，然后骂自己一句手贱",s:{FJ:2,PB:1}},
- {t:"翻过，还会放大看照片里的细节",s:{FJ:3,DM:1}},
- {t:"不翻，但我留着联系方式，就留着",s:{ZY:1,DM:1,FJ:1}}]},
+  {q:'他讲起前任的时候，你心里第一句话是',
+   o:[{t:'过去的事，我不在乎',         s:{ZY:2, DM:3}},
+      {t:'别讲了，我不想听',           s:{ZY:3, LB:2}},
+      {t:'她哪里比我好',               s:{FJ:3, YY:2}},
+      {t:'行啊，那我以后也提',         s:{YY:3, FJ:2}}]},
 
-{q:"对方惹你不高兴，你不说话的时候，心里在想什么？",o:[
- {t:"想让他先低头",s:{LB:1,YD:1}},
- {t:"想看看他到底在不在意我",s:{PB:1,YY:2}},
- {t:"什么都不想，就是不想开口",s:{LB:3,DM:1}},
- {t:"其实想说，但话到嘴边又咽回去",s:{WN:1,YY:1}}]},
+  {q:'吵完架，他说「早点睡」，你回什么',
+   o:[{t:'嗯，你也早点睡',             s:{WN:3, YD:1}},
+      {t:'不睡，说完再睡',             s:{ZY:2, LB:1}},
+      {t:'哦',                         s:{LB:3, YY:2}},
+      {t:'不回，让他自己琢磨',         s:{LB:3, DM:2}}]},
 
-{q:"你说了“我没事”的那次，心里是真的没事吗？",o:[
- {t:"是真没事",s:{WN:2,DM:1}},
- {t:"有事，但不想吵",s:{LB:1,YY:1}},
- {t:"有事，想让他自己发现",s:{YY:3,PB:1}},
- {t:"有事，而且我等着他后知后觉地难受",s:{YY:2,DM:2}}]},
+  {q:'他忙到一天只回你三句话，你怎么过',
+   o:[{t:'理解，他忙完了会来找我',     s:{WN:2, YD:3}},
+      {t:'找点事做，不让自己乱想',     s:{DM:2, YD:2}},
+      {t:'翻他昨天说的话，越想越气',   s:{FJ:3, YY:2}},
+      {t:'三天不回我，那就一直别回',   s:{LB:3, FJ:2}}]},
 
-{q:"当你发现对方因你而痛苦时，你的感受是？",o:[
- {t:"兴奋，痛苦说明他在意我",s:{DM:2,YY:1}},
- {t:"心疼，想立刻安抚他",s:{WN:3,PB:1}},
- {t:"无所谓，甚至觉得有点意思",s:{DM:3}},
- {t:"满意，他痛苦就离不开了",s:{DM:2,YY:2}}]},
+  {q:'他说「你穿这件不好看」，你会',
+   o:[{t:'换一件，反正也不贵',         s:{WN:2, DM:1}},
+      {t:'换，但心里记着这句话',       s:{FJ:3}},
+      {t:'问他哪里不好看，认真聊',     s:{YD:3, WN:1}},
+      {t:'那他以后别想再评价我',       s:{YY:3, LB:2}}]},
 
-{q:"你更愿意花时间在哪件事上？",o:[
- {t:"陪他做他喜欢的事，哪怕我没兴趣",s:{PB:3,WN:1}},
- {t:"带他去做我觉得好的事",s:{YD:3}},
- {t:"各过各的，晚上见一面就行",s:{DM:2}},
- {t:"我希望他来找我，我懒得动",s:{DM:1,PB:1}}]},
+  {q:'朋友说他配不上你，你第一反应',
+   o:[{t:'我知道他好，不用别人说',     s:{ZY:3, YD:1}},
+      {t:'也这么想过，但不敢承认',     s:{DM:2, FJ:2}},
+      {t:'回去就跟他讲这件事',         s:{YY:2, LB:2}},
+      {t:'笑一下，什么都不说',         s:{DM:3}}]},
 
-{q:"对方情绪崩了，你的第一动作是——",o:[
- {t:"抱着他，什么都不说",s:{WN:3,PB:1}},
- {t:"问他发生了什么，帮他理清楚",s:{YD:3}},
- {t:"我有点慌，会想先离开一下",s:{DM:2,LB:1}},
- {t:"陪着，但心里想的是这要持续多久",s:{DM:2,PB:1}}]},
+  {q:'他生病了，你第一件事做什么',
+   o:[{t:'马上问需要什么',             s:{WN:3, PB:2}},
+      {t:'先问严重不严重',             s:{YD:2, WN:2}},
+      {t:'心里烦，他一病就什么都干不了', s:{DM:3}},
+      {t:'嘴上关心，人不太想动',       s:{DM:2, LB:1}}]},
 
-{q:"你有没有在对方看不见的地方吐槽过他？",o:[
- {t:"没有，有话都当面说",s:{ZY:1,WN:1}},
- {t:"有，但只是抱怨两句",s:{YY:1,FJ:1}},
- {t:"有，而且是跟异性朋友说的",s:{ZY:1,DM:1}},
- {t:"有，说得很难听，但当面从不提",s:{YY:3,DM:2}}]},
+  {q:'他连续两次没回你消息',
+   o:[{t:'可能真有事，再等等',         s:{WN:2, YD:2}},
+      {t:'心里已经开始演最坏的结局',   s:{FJ:3, YY:1}},
+      {t:'一次不回可以，两次就不行了', s:{LB:2, ZY:2}},
+      {t:'无所谓，我消息也没少发',     s:{DM:3}}]},
 
-{q:"关于带他往哪走这件事，你的想法是——",o:[
- {t:"我希望带着他往好的方向走",s:{YD:3,WN:1}},
- {t:"我不爱管人，也不想被管",s:{DM:2}},
- {t:"我懒得说，他自己会想明白",s:{DM:1,LB:1}},
- {t:"我不想引导，我想被引导",s:{PB:2,DM:1}}]},
+  {q:'他谈起以后，你心里',
+   o:[{t:'认真想，跟着他的节奏走',     s:{ZY:3, YD:2}},
+      {t:'想听，但不敢全信',           s:{FJ:2, DM:1}},
+      {t:'听着，不接话',               s:{DM:3}},
+      {t:'先看他能不能做到再说',       s:{YD:2, FJ:2}}]},
 
-{q:"对方很久没回你消息，你会——",o:[
- {t:"再发一条，问问在忙什么",s:{PB:2,ZY:1}},
- {t:"不发了，等他回",s:{LB:2}},
- {t:"不发了，但会去翻他别的社交动态",s:{FJ:2,YY:1}},
- {t:"算了，我也去忙我的",s:{DM:3}}]},
+  {q:'他夸别的女生一句，你',
+   o:[{t:'没感觉，他眼光我清楚',       s:{ZY:2, DM:2}},
+      {t:'笑着接一句，刀在里面',       s:{YY:3, FJ:1}},
+      {t:'回去查那个人',               s:{FJ:3, ZY:1}},
+      {t:'当场脸就下来了',             s:{LB:3, YY:1}}]},
 
-{q:"你会在心里给对方“打分”吗？",o:[
- {t:"会，而且我会记住扣分的事",s:{FJ:3}},
- {t:"会打，但不会拿来发作",s:{YY:1,FJ:1}},
- {t:"不会，喜欢就是喜欢",s:{ZY:2,WN:1}},
- {t:"不打了，我早就懒得评价他",s:{DM:3}}]},
+  {q:'你想他的时候会做什么',
+   o:[{t:'直接告诉他',                 s:{ZY:3, PB:2}},
+      {t:'找点别的分心',               s:{DM:2, YD:1}},
+      {t:'翻聊天记录',                 s:{PB:3, FJ:1}},
+      {t:'等他先开口',                 s:{LB:2, YY:2}}]},
 
-{q:"如果他做了一件事让你很没面子，你会——",o:[
- {t:"当场说出来，不能憋着",s:{FJ:1,YD:1}},
- {t:"当场不说，回家一笔一笔算",s:{FJ:3,YY:1}},
- {t:"当场笑笑，回去冷他三天",s:{LB:3,YY:1}},
- {t:"没什么，我不太在意别人怎么看",s:{DM:2,WN:1}}]},
+  {q:'他真的做错了一件事，你的处理是',
+   o:[{t:'说清楚，然后翻篇',           s:{YD:3, WN:2}},
+      {t:'说清楚，但心里记着',         s:{FJ:3, YD:1}},
+      {t:'不说，冷着他',               s:{LB:3}},
+      {t:'用别的事找补回来',           s:{YY:3, FJ:2}}]},
 
-{q:"你怎么处理“想他”这件事？",o:[
- {t:"直接说想他",s:{ZY:2,PB:2}},
- {t:"想，但不说，等他来",s:{LB:1,YY:1}},
- {t:"想的时候会去翻他的旧消息",s:{FJ:2,PB:1}},
- {t:"很少想，忙起来就忘了",s:{DM:3}}]},
+  {q:'他说「我需要一点空间」，你',
+   o:[{t:'给他，但会难受',             s:{WN:2, LB:1}},
+      {t:'问他为什么，问清楚',         s:{YD:3, ZY:1}},
+      {t:'好，那我不打扰你了',         s:{LB:3, YY:1}},
+      {t:'行，那我也不找你',           s:{YY:3, DM:2}}]},
 
-{q:"你最讨厌对方做哪一件事？",o:[
- {t:"骗我",s:{ZY:3}},
- {t:"冷着我",s:{PB:2,WN:1}},
- {t:"在别人面前不听我的",s:{YD:2,YY:1}},
- {t:"什么都做不好，还要我操心",s:{YD:1,DM:2}}]},
+  {q:'他为你做了件很麻烦的事，你',
+   o:[{t:'很感动，会记住很久',         s:{WN:3, ZY:2}},
+      {t:'开心，但也觉得应该的',       s:{ZY:2, DM:2}},
+      {t:'先看他以后会不会一直这样',   s:{YD:2, FJ:2}},
+      {t:'表面谢他，心里在算他图什么', s:{DM:3, FJ:1}}]},
 
-{q:"你希望对方怎么看你？",o:[
- {t:"一个可以依靠的人",s:{YD:2,WN:2}},
- {t:"一个离不开他的人",s:{PB:2,ZY:1}},
- {t:"一个不好惹的人",s:{LB:1,YY:1}},
- {t:"不用怎么看我，我不太需要",s:{DM:3}}]},
+  {q:'深夜里你最容易冒出哪种念头',
+   o:[{t:'想他',                       s:{ZY:3, PB:2}},
+      {t:'想自己是不是哪里不够好',     s:{FJ:2, WN:1}},
+      {t:'想他到底有没有那么在意我',   s:{YP:0, YY:2, FJ:2}},
+      {t:'想一个人待着',               s:{DM:3}}]},
 
-{q:"你有没有为了不吵架而故意说假话？",o:[
- {t:"没有，宁可不说话也不骗",s:{ZY:2,WN:1}},
- {t:"有，小事上会说两句好听的",s:{WN:1,YY:1}},
- {t:"有，而且经常，省事",s:{YY:2,DM:1}},
- {t:"有，说过之后我再也没提，就当没发生过",s:{LB:2,DM:1}}]},
+  {q:'他哭的时候，你心里',
+   o:[{t:'心疼，第一反应是抱他',       s:{WN:3, PB:2}},
+      {t:'有点不知道怎么办',           s:{WN:1, YD:1}},
+      {t:'有点兴奋，痛苦说明他在意我', s:{YY:3, DM:1}},
+      {t:'心里很平静，甚至有点烦',     s:{DM:3}}]},
 
-{q:"他难过的时候，你更常——",o:[
- {t:"陪着，让他说完",s:{WN:3,PB:1}},
- {t:"给他分析，帮他解决",s:{YD:3}},
- {t:"听着，但不太知道说什么",s:{DM:1,PB:1}},
- {t:"我会一直陪，但心里有点累",s:{WN:1,DM:1}}]},
+  {q:'他说要跟你分开一段时间，你',
+   o:[{t:'问清楚原因，一起解决',       s:{YD:3, ZY:2}},
+      {t:'不拦，也不哭，但会一直想',   s:{FJ:3, DM:1}},
+      {t:'行，那你别回来',             s:{LB:3, YY:2}},
+      {t:'随你',                       s:{DM:3}}]},
 
-{q:"你会不会在心里默默比较他和别人？",o:[
- {t:"会，而且我记着谁更好",s:{FJ:2,DM:2}},
- {t:"会，但只是偶尔",s:{FJ:1}},
- {t:"不会，我选了就是他",s:{ZY:3}},
- {t:"会，我其实一直在等更好的",s:{DM:2}}]},
+  {q:'逛街时他一直牵着你，你的感觉是',
+   o:[{t:'踏实',                       s:{ZY:2, WN:2}},
+      {t:'有点黏，但算了',             s:{WN:1, DM:1}},
+      {t:'开心，但会想这能持续多久',   s:{FJ:2, YY:1}},
+      {t:'想抽手，有点闷',             s:{DM:3}}]},
 
-{q:"如果他说“我们冷静一段时间”，你会——",o:[
- {t:"问清楚为什么会变成这样",s:{PB:1,YD:1}},
- {t:"同意，然后自己先安静下来",s:{LB:2}},
- {t:"同意，但心里开始打算盘",s:{FJ:2,YY:1}},
- {t:"无所谓，反正我也不太需要他",s:{DM:3}}]},
+  {q:'他说的话前后对不上，你',
+   o:[{t:'相信他只是记错了',           s:{WN:2, ZY:2}},
+      {t:'心里记着，看他后面怎么说',   s:{FJ:3}},
+      {t:'当场点破',                   s:{YY:2, YD:1}},
+      {t:'不说，但人已经退了一步',     s:{DM:2, LB:2}}]},
 
-{q:"你有没有在对方面前哭过？",o:[
- {t:"有，我不藏着",s:{WN:2,ZY:1}},
- {t:"有，但只有一次，之后再也不了",s:{LB:2,FJ:1}},
- {t:"没有，我哭也不会让他看见",s:{LB:2,DM:1}},
- {t:"没有，我很久没为什么事哭过了",s:{DM:3}}]},
+  {q:'他问「你爱我吗」，你',
+   o:[{t:'认真回答，还要说完为什么',   s:{ZY:3, WN:2}},
+      {t:'搞笑一句带过去',             s:{YY:3, DM:1}},
+      {t:'反问他「你觉得呢」',         s:{YY:2, FJ:1}},
+      {t:'说爱，但心里在想别的',       s:{DM:3, FJ:1}}]},
 
-{q:"你更怕哪一种关系结束？",o:[
- {t:"他先走，我没准备好",s:{PB:2,ZY:1}},
- {t:"我先走，但我还在意他",s:{PB:1,FJ:1}},
- {t:"和平结束，但我会一直在想",s:{FJ:2}},
- {t:"我不太怕结束，怕的是结束得很麻烦",s:{DM:3}}]},
+  {q:'他跟朋友出去没带你，你会',
+   o:[{t:'没事，他去玩',               s:{WN:2, YD:2}},
+      {t:'不说什么，但会问细节',       s:{FJ:3}},
+      {t:'希望他主动邀请',             s:{ZY:2, PB:1}},
+      {t:'心里不舒服，但不说',         s:{LB:3, YY:2}}]},
 
-{q:"你会主动去做一些让对方开心的小事吗？",o:[
- {t:"会，而且是经常",s:{WN:3,PB:1}},
- {t:"会，但我希望他也做",s:{PB:2,YY:1}},
- {t:"想起来才做",s:{DM:1,WN:1}},
- {t:"很少做，我觉得没必要",s:{DM:3}}]},
+  {q:'最难受的时候，你会',
+   o:[{t:'找他，说出来',               s:{PB:3, ZY:2}},
+      {t:'自己扛',                     s:{DM:3}},
+      {t:'发一条阴阳的朋友圈',         s:{YY:3, FJ:2}},
+      {t:'不联系他，看他会不会发现',   s:{LB:3, FJ:2}}]},
 
-{q:"如果发现自己错了，你会——",o:[
- {t:"直接认，不管场面",s:{ZY:2,WN:1}},
- {t:"认，但会先解释一下",s:{WN:1,YD:1}},
- {t:"认，但我心里会记着他当天的态度",s:{FJ:3}},
- {t:"不太会认，我会用别的方式补回来",s:{LB:2,YY:1}}]},
+  {q:'他说「我今天很累」，你',
+   o:[{t:'那早点休息，我陪你',         s:{WN:3, PB:2}},
+      {t:'说说我今天也很累',           s:{PB:2, YY:2}},
+      {t:'哦，那你去休息吧',           s:{DM:3, LB:1}},
+      {t:'嗯，然后就不说了',           s:{DM:2, LB:2}}]},
 
-{q:"你有过“看着他难过，我反而有点满足”的时候吗？",o:[
- {t:"完全没有",s:{WN:2,ZY:1}},
- {t:"有过一瞬间，然后马上觉得不对",s:{DM:1,YY:1}},
- {t:"有过，而且不止一次",s:{DM:2,YY:1}},
- {t:"有，我喜欢那种被他需要的感觉",s:{DM:2,PB:1}}]},
+  {q:'他做了一件让你很难堪的事，你',
+   o:[{t:'当场说清楚，不带情绪',       s:{YD:3, WN:1}},
+      {t:'当场不发作，回家再说',       s:{FJ:3, YD:1}},
+      {t:'冷他一个月',                 s:{LB:3}},
+      {t:'用同样的事回敬他',           s:{YY:3, FJ:2}}]},
 
-{q:"你在意对方和异性走得太近吗？",o:[
- {t:"很在意，但我会忍着不说",s:{LB:2,FJ:1}},
- {t:"会，会直接问",s:{ZY:2,YD:1}},
- {t:"会吃醋，但会拿话点他",s:{YY:3}},
- {t:"不太在意，他有他的自由",s:{DM:2}}]},
+  {q:'他给你发了一张自拍，你',
+   o:[{t:'夸他好看',                   s:{WN:3, ZY:1}},
+      {t:'发个表情，然后忙自己的',     s:{DM:2}},
+      {t:'存下来，看看谁先找他',       s:{FJ:2, ZY:1}},
+      {t:'「发给我干什么」，嘴上不认', s:{YY:3}}]},
 
-{q:"你更希望这段关系里，由谁做主？",o:[
- {t:"我做主，我知道什么对他好",s:{YD:3}},
- {t:"他做主，我跟着他就行",s:{PB:2,DM:1}},
- {t:"谁对听谁的",s:{ZY:1,WN:1}},
- {t:"不用谁做主，别管我就行",s:{DM:3}}]},
+  {q:'他半夜给你打电话，你',
+   o:[{t:'马上接，问怎么了',           s:{PB:3, WN:2}},
+      {t:'接了，但有点气',             s:{YY:1, FJ:1}},
+      {t:'不接，明天再问',             s:{LB:3, DM:1}},
+      {t:'接着，但只嗯几声',           s:{DM:3}}]},
 
-{q:"有没有一句话，你一直想对他说，但没说？",o:[
- {t:"有，我怕说了会失去他",s:{PB:2,ZY:1}},
- {t:"有，但我打算等到一个合适的时机",s:{YY:1,YD:1}},
- {t:"有，我准备在吵架的时候拿出来",s:{FJ:3,YY:1}},
- {t:"没有，我话都说尽了",s:{DM:2,WN:1}}]},
+  {q:'他说「你变了」，你心里',
+   o:[{t:'承认，也想知道哪里变了',     s:{YD:3, WN:1}},
+      {t:'委屈，觉得是他先变的',       s:{FJ:3, YY:2}},
+      {t:'冷笑，怪我？',               s:{YY:3, LB:1}},
+      {t:'无所谓，变了就变了',         s:{DM:3}}]},
 
-{q:"他会怎么形容你？",o:[
- {t:"温柔，什么都顺着我",s:{WN:2,PB:2}},
- {t:"可靠，什么都能商量",s:{YD:2,ZY:1}},
- {t:"难懂，不知道我在想什么",s:{LB:2,YY:1}},
- {t:"冷，有时候像不在这里",s:{DM:3}}]},
+  {q:'他忘了你们的纪念日，你',
+   o:[{t:'提醒他，不生气',             s:{WN:3, YD:1}},
+      {t:'不提，让他自己想',           s:{YY:2, FJ:2}},
+      {t:'提，但要让他难过一下',       s:{FJ:3, YY:2}},
+      {t:'算了，本来也不重要',         s:{DM:3}}]},
 
-{q:"你有过“故意让他等”的时候吗？",o:[
- {t:"没有，我不玩这个",s:{ZY:2,WN:1}},
- {t:"有过，想看看他的反应",s:{YY:2,PB:1}},
- {t:"有过，而且我会数着他等了多久",s:{DM:2,YY:1}},
- {t:"经常，我觉得这样他才会上心",s:{DM:2,LB:1}}]},
+  {q:'他跟你说了别人的秘密，你',
+   o:[{t:'听着，不评价',               s:{WN:2, YD:2}},
+      {t:'心里记下来',                 s:{FJ:3}},
+      {t:'以后会拿来用',               s:{YY:3}},
+      {t:'觉得他嘴不严，有点减分',     s:{DM:2, FJ:1}}]},
 
-{q:"他做了让你很感动的事，你的反应是——",o:[
- {t:"直接说谢谢，很自然地高兴",s:{WN:2,ZY:1}},
- {t:"记下来，等有机会还他",s:{YD:1,FJ:1}},
- {t:"表面很平淡，心里翻了一下",s:{LB:2,DM:1}},
- {t:"有点不习惯，甚至想逃",s:{DM:3}}]},
+  {q:'一个人的时候，你会想',
+   o:[{t:'跟他一起以后的日子',         s:{ZY:3, PB:2}},
+      {t:'他现在在干什么',             s:{PB:3, ZY:1}},
+      {t:'我们到底合不合适',           s:{FJ:2, YY:1}},
+      {t:'不想，我有很多事要做',       s:{DM:3}}]},
 
-{q:"最后一题：你希望自己对他的意义是——",o:[
- {t:"一个让他安心的地方",s:{WN:3,PB:1}},
- {t:"一个他离不开的人",s:{PB:2,DM:1}},
- {t:"一个他永远猜不透的人",s:{YY:2,DM:1}},
- {t:"不重要，反正我不太需要意义",s:{DM:3}}]}
+  {q:'如果只能改他一件事，你会改',
+   o:[{t:'让他更主动一点',             s:{PB:2, YD:2}},
+      {t:'让他少说那些话',             s:{YY:2, FJ:1}},
+      {t:'让他别总让我猜',             s:{YY:2, DM:1}},
+      {t:'什么都不改，他就是他',       s:{ZY:3, WN:2}}]},
+
+  {q:'最后一道：你会怎么形容自己',
+   o:[{t:'爱得很用力，也很容易累',     s:{ZY:2, PB:2, WN:1}},
+      {t:'表面不在意，心里全是账',     s:{FJ:3, YY:2}},
+      {t:'我可以很暖，也可以很冷',     s:{WN:2, LB:2}},
+      {t:'谁都进不来',                 s:{DM:3, LB:1}}]}
 ];
 
 var RESULTS = {
- '治愈系':{sub:'你把人往光里带，也把自己往里收',
-  desc:'你不是天生好脾气，是<em>吃过太多难受，才学会对别人客气</em>。你会哄人，会等，会在对方最难看的时候仍然待着。你不吵不闹，委屈都自己消化完了才说一句“没事”。',
-  hidden:'你不怕付出，你怕的是<em>付出之后，对方以为是理所当然</em>。',match:'重力系'},
- '重力系':{sub:'越在意谁，越不吭声',
-  desc:'你身上有种把人吸过去的沉静。你不太主动，但你在的地方，对方的视线会自己偏过来。<em>你越在意一个人，越显得无所谓</em>，因为你怕情绪漏出去，会被人拿住。',
-  hidden:'你忍得住话，但忍不住自己喜欢谁。',match:'治愈系'},
- '清冷系':{sub:'不主动、不热情，但记得很牢',
-  desc:'你在人多的地方不显眼，但你记得住对方说过的每一句。你不喜欢无意义的寒暄，<em>你只是把温度留给极小一圈人</em>。别人以为你冷，其实你只是挑。',
-  hidden:'你嘴上说算了，心里已经给对方打了分。',match:'轻浮系'},
- '轻浮系':{sub:'嘴上没个正经，心里其实很清楚',
-  desc:'你把严肃的事都用玩笑摊开。别人以为你不走心，其实你<em>比谁都在意自己有没有被当真</em>。你的热闹是给对方的台阶，也是给自己的防线。',
-  hidden:'你怕的不是没人爱你，是有人爱了你之后又走。',match:'藏锋系'},
- '野生系':{sub:'不按规矩来，却活得比谁都痛快',
-  desc:'你受不了被安排。对方的好意你领，但路还是要自己走。<em>你的边界感很强，越界的人你一次就记一辈子</em>。你不是不好相处，是你只跟懂分寸的人相处。',
-  hidden:'你看起来很自由，其实心里有一条谁都不能碰的线。',match:'清冷系'},
- '藏锋系':{sub:'看着软，底线像刀子',
-  desc:'你很会让人先放下戒备。你笑得很和气，话也说得顺耳，但<em>该翻脸的时候，你一句多余的话都没有</em>。你不是没脾气，是脾气只在关键处用一次。',
-  hidden:'你的温柔是真的，你的狠也是真的，切换只要一秒。',match:'野生系'}
+  CHONG: {name:'重力系', tag:'爱起来会把人压住的那种',
+    desc:'你不是黏人，你是重力。你把一个人放进生活里，就会自然地让对方围着你转，你自己都没有察觉。你喜欢的是「稳定」，不是「热烈」，你要的不是每天说我爱你，而是你别走。你很少撒娇，但你记得每一件小事。你生气的时候不吵，是那种让人心里发毛的安静。你其实很容易受伤，但你从不说，你只是把门关上，等对方来敲。',
+    hidden:'你的控制欲比你以为的强，但你的出发点是怕失去。', match:'轻浮系'},
+  ZHONG: {name:'重力系·深', tag:'看起来平静，底下是暗流',
+    desc:'你是那种别人第一眼看不出来的人。你不多话，但你把每一句话都记住了。你不是不在意，你是太在意，所以不敢表现出来。你在关系里最怕的不是被辜负，而是「被看穿」——被看穿你其实很需要人。你给别人的印象是稳、是可靠，但你心里有块地方一直是紧绷的。你要的不是热闹，是有一个人能一直待在那儿。',
+    hidden:'你的沉默不是冷漠，是你在等一个人先动手。', match:'治愈系'},
+  WILD: {name:'野生系', tag:'不驯服，也不解释',
+    desc:'你不喜欢被安排，也不擅长解释。相处越久，对方越会发现你有自己的一套规矩，而且那套规矩不会为谁改。你不是不爱，你是爱得非常有条件——你得先确定这个人值得，你才会往前一步。你讨厌被情绪绑架，也讨厌被追问，你一被追问就想走。你身上有种不容易被驯服的东西，就是这一点，让在意你的人放不下。',
+    hidden:'你不是不想靠近，你是怕靠近之后被丢下。', match:'治愈系'},
+  COLD: {name:'清冷系', tag:'离得很近，也隔得很远',
+    desc:'你在关系里有一种天然的疏离感。你什么都能配合，但你心里有一条线，谁都没跨过去过。你不是感受不到，你是把感受压到很下面。你不太会主动，也不太会挽留，你甚至会在对方快要走的时候，表现得更不在乎。你最擅长的事是「什么都不说」。但你记得，每一件你都记得。',
+    hidden:'你把人推开的次数，比你承认的多得多。', match:'重力系'},
+  QING: {name:'轻浮系', tag:'嘴上轻，心里重',
+    desc:'你说话总是带着钩子，喜欢用玩笑去接最认真的事。别人以为你不当回事，其实你是太当回事，才不敢正面说。你在关系里最大的武器是语言，最大的破绽也是语言——你能把人哄得团团转，也会一句话把人扎出血。你要的不是被理解，是被接住。有人能识破你的玩笑、还能留下来，你才会真的松一口气。',
+    hidden:'你的每一句阴阳怪气，都是在说「你哄我一下」。', match:'重力系'},
+  SHARP: {name:'藏锋系', tag:'记得每一笔，也算得清',
+    desc:'你心里有一本账，写得很细。谁哪一天说了什么、做了什么，你都记得。你不一定会翻出来，但你不会忘。你相处的时候很有分寸，让人挑不出错，可你真正的心意藏得很深。你不是不懂原谅，你只是觉得「忘掉」和「不重要」是同一件事。你在意一个人时，会用最挑剔的方式表达——因为挑剔，也是关注。',
+    hidden:'你算的不是账，是你有多少次没被在意。', match:'治愈系'}
 };
-  
+</script>
+
 
 <script>
 var idx = 0;
-var curPick = null;
+var picked = null;
 var scores = {ZY:0,PB:0,YD:0,WN:0,LB:0,FJ:0,YY:0,DM:0};
 
 function el(id){ return document.getElementById(id); }
@@ -405,7 +415,8 @@ function showPage(id){
 }
 
 function maxMap(){
-  var m = {ZY:0,PB:0,YD:0,WN:0,LB:0,FJ:0,YY:0,DM:0};
+  var m = {};
+  for(var k in scores){ m[k] = 0; }
   for(var i=0;i<QS.length;i++){
     var o = QS[i].o;
     for(var j=0;j<o.length;j++){
@@ -417,47 +428,40 @@ function maxMap(){
   return m;
 }
 
-function toPassword(){
-  el('pwdInput').value = '';
-  el('pwdErr').innerText = '';
-  showPage('pagePwd');
-}
-
-function checkPwd(){
-  var v = el('pwdInput').value.trim();
-  if(v === CORRECT_PWD){
-    idx = 0; curPick = null;
-    for(var k in scores){ scores[k] = 0; }
-    showPage('pageQuiz');
-    render();
-  }else{
-    el('pwdErr').innerText = '密码错误，请重新输入';
-    el('pwdInput').value = '';
-  }
+function pctOf(k, mx){
+  var raw = scores[k] || 0;
+  var max = mx[k] || 1;
+  var v = Math.round(raw / max * 100);
+  if(v < 5){ v = 5; }
+  if(v > 100){ v = 100; }
+  return v;
 }
 
 function render(){
   var q = QS[idx];
-  el('pText').innerText = '第 ' + (idx+1) + ' / ' + QS.length + ' 题';
-  var pct = Math.round(idx / QS.length * 100);
-  el('pPercent').innerText = pct + '%';
-  el('pFill').style.width = pct + '%';
-  el('qText').innerText = q.q;
+  el('qIndex').textContent = (idx+1 < 10 ? '0' : '') + (idx+1) + ' / ' + QS.length;
+  var pp = Math.round(idx / QS.length * 100);
+  el('qPct').textContent = pp + '%';
+  el('qBar').style.width = pp + '%';
+  el('qText').textContent = q.q;
 
-  var box = el('opts');
+  var box = el('qOptions');
   box.innerHTML = '';
-  curPick = null;
+  picked = null;
+  el('btnNext').classList.remove('ready');
+  el('btnNext').textContent = (idx === QS.length-1) ? '查看结果' : '下一题';
 
   for(var i=0;i<q.o.length;i++){
     (function(i){
       var d = document.createElement('div');
       d.className = 'opt';
-      d.innerText = q.o[i].t;
+      d.textContent = q.o[i].t;
       d.onclick = function(){
         var all = box.querySelectorAll('.opt');
-        for(var j=0;j<all.length;j++){ all[j].classList.remove('chosen'); }
+        for(var n=0;n<all.length;n++){ all[n].classList.remove('chosen'); }
         d.classList.add('chosen');
-        curPick = q.o[i].s;
+        picked = q.o[i].s;
+        el('btnNext').classList.add('ready');
       };
       box.appendChild(d);
     })(i);
@@ -465,192 +469,186 @@ function render(){
 }
 
 function next(){
-  if(!curPick){ return; }
-  for(var k in curPick){
-    scores[k] = (scores[k]||0) + curPick[k];
+  if(!picked){ return; }
+  for(var k in picked){ scores[k] = (scores[k]||0) + picked[k]; }
+  if(idx < QS.length - 1){
+    idx++;
+    render();
+  } else {
+    showResult();
   }
-  idx++;
-  if(idx >= QS.length){ showResult(); }
-  else{ render(); }
-}
-
-function pctOf(){
-  var m = maxMap();
-  var p = {};
-  for(var i=0;i<DIMS.length;i++){
-    var k = DIMS[i].k;
-    var raw = scores[k] || 0;
-    var mx = m[k] || 1;
-    var v = Math.round(raw / mx * 100);
-    if(v < 5){ v = 5; }
-    if(v > 100){ v = 100; }
-    p[k] = v;
-  }
-  return p;
 }
 
 function judge(p){
   var good = p.ZY + p.PB + p.YD + p.WN;
-  var bad = p.LB + p.FJ + p.YY + p.DM;
-
-  if(p.DM >= 60 && p.LB < 50){ return '清冷系'; }
-  if(p.YY >= 60 && p.FJ >= 55){ return '藏锋系'; }
-  if(good - bad >= 70 && p.WN >= 55){ return '治愈系'; }
-  if(bad - good >= 70 && p.DM >= 50){ return '野生系'; }
-  if(p.PB >= 60 || p.ZY >= 65){ return '重力系'; }
-  if(p.YY >= 50 || p.DM >= 50){ return '轻浮系'; }
-  return '重力系';
+  var bad  = p.LB + p.FJ + p.YY + p.DM;
+  if(p.DM >= 60 && p.LB < 50) return RESULTS.COLD;
+  if(p.YY >= 60 && p.FJ >= 55) return RESULTS.SHARP;
+  if(good - bad >= 70 && p.WN >= 55) return RESULTS.CHONG;
+  if(bad - good >= 70 && p.DM >= 50) return RESULTS.WILD;
+  if(p.PB >= 60 || p.ZY >= 65) return RESULTS.ZHONG;
+  if(p.YY >= 50 || p.DM >= 50) return RESULTS.QING;
+  return RESULTS.CHONG;
 }
 
 function buildRadar(p){
-  var svg = el('radarSvg');
   var NS = 'http://www.w3.org/2000/svg';
-  var cx = 165, cy = 165, R = 108;
-  svg.innerHTML = '';
+  var CX = 165, CY = 165, R = 100;
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', '300');
+  svg.setAttribute('height', '300');
+  svg.setAttribute('viewBox', '0 0 330 330');
 
-  function pt(i, r){
-    var ang = -Math.PI/2 + i * (2*Math.PI/8);
-    return [cx + Math.cos(ang)*r, cy + Math.sin(ang)*r];
-  }
+  var i, j, a, x, y, pts;
 
-  var rings = [0.25, 0.5, 0.75, 1];
-  for(var r=0;r<rings.length;r++){
-    var pg = document.createElementNS(NS,'polygon');
-    var pts = [];
-    for(var i=0;i<8;i++){ var q = pt(i, R*rings[r]); pts.push(q[0]+','+q[1]); }
-    pg.setAttribute('points', pts.join(' '));
-    pg.setAttribute('fill','none');
-    pg.setAttribute('stroke','rgba(255,255,255,0.07)');
-    pg.setAttribute('stroke-width','1');
-    svg.appendChild(pg);
-  }
-
-  for(var a=0;a<8;a++){
-    var p2 = pt(a, R);
-    var ln = document.createElementNS(NS,'line');
-    ln.setAttribute('x1',cx); ln.setAttribute('y1',cy);
-    ln.setAttribute('x2',p2[0]); ln.setAttribute('y2',p2[1]);
-    ln.setAttribute('stroke','rgba(255,255,255,0.08)');
-    ln.setAttribute('stroke-width','1');
-    svg.appendChild(ln);
-  }
-
-  function drawPoly(fillColor, strokeColor, kList){
-    var pts = [];
-    for(var i=0;i<8;i++){
-      var k = kList[i];
-      var rr = R * (p[k]/100);
-      var q = pt(i, rr);
-      pts.push(q[0]+','+q[1]);
+  /* 刻度圈 */
+  for(j=1;j<=4;j++){
+    pts = '';
+    for(i=0;i<8;i++){
+      a = -Math.PI/2 + i * Math.PI/4;
+      x = CX + Math.cos(a) * R * j / 4;
+      y = CY + Math.sin(a) * R * j / 4;
+      pts += x.toFixed(1) + ',' + y.toFixed(1) + ' ';
     }
-    var pl = document.createElementNS(NS,'polygon');
-    pl.setAttribute('points', pts.join(' '));
-    pl.setAttribute('fill', fillColor);
-    pl.setAttribute('stroke', strokeColor);
-    pl.setAttribute('stroke-width','2');
-    pl.setAttribute('stroke-linejoin','round');
-    svg.appendChild(pl);
+    var ring = document.createElementNS(NS, 'polygon');
+    ring.setAttribute('points', pts);
+    ring.setAttribute('fill', 'none');
+    ring.setAttribute('stroke', 'rgba(255,255,255,0.08)');
+    ring.setAttribute('stroke-width', '1');
+    svg.appendChild(ring);
   }
 
-  drawPoly('rgba(251,113,133,0.30)','#fb7185',
-    ['ZY','PB','YD','WN','LB','FJ','YY','DM']);
-
-  for(var b=0;b<8;b++){
-    var kk = DIMS[b].k;
-    var v = p[kk];
-    var pos = pt(b, R + 18);
-    var tx = document.createElementNS(NS,'text');
-    tx.setAttribute('x', pos[0]);
-    tx.setAttribute('y', pos[1]);
-    tx.setAttribute('text-anchor','middle');
-    tx.setAttribute('dominant-baseline','middle');
-    tx.setAttribute('fill', DIMS[b].color);
-    tx.setAttribute('font-size','11');
-    tx.setAttribute('font-weight','700');
-    tx.textContent = DIMS[b].name + ' ' + v;
-    svg.appendChild(tx);
+  /* 轴线 */
+  for(i=0;i<8;i++){
+    a = -Math.PI/2 + i * Math.PI/4;
+    var line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', CX);
+    line.setAttribute('y1', CY);
+    line.setAttribute('x2', (CX + Math.cos(a) * R).toFixed(1));
+    line.setAttribute('y2', (CY + Math.sin(a) * R).toFixed(1));
+    line.setAttribute('stroke', 'rgba(255,255,255,0.08)');
+    line.setAttribute('stroke-width', '1');
+    svg.appendChild(line);
   }
 
-  for(var c=0;c<8;c++){
-    var k2 = DIMS[c].k;
-    var pt2 = pt(c, R * (p[k2]/100));
-    var dot = document.createElementNS(NS,'circle');
-    dot.setAttribute('cx', pt2[0]);
-    dot.setAttribute('cy', pt2[1]);
-    dot.setAttribute('r','3');
-    dot.setAttribute('fill', DIMS[c].color);
+  /* 数据多边形 */
+  pts = '';
+  for(i=0;i<8;i++){
+    var d = DIMS[i];
+    var v = p[d.k] / 100;
+    a = -Math.PI/2 + i * Math.PI/4;
+    x = CX + Math.cos(a) * R * v;
+    y = CY + Math.sin(a) * R * v;
+    pts += x.toFixed(1) + ',' + y.toFixed(1) + ' ';
+  }
+  var poly = document.createElementNS(NS, 'polygon');
+  poly.setAttribute('points', pts);
+  poly.setAttribute('fill', 'rgba(251,113,133,0.28)');
+  poly.setAttribute('stroke', '#fb7185');
+  poly.setAttribute('stroke-width', '2');
+  poly.setAttribute('stroke-linejoin', 'round');
+  svg.appendChild(poly);
+
+  /* 顶点圆点 */
+  for(i=0;i<8;i++){
+    var dd = DIMS[i];
+    var vv = p[dd.k] / 100;
+    a = -Math.PI/2 + i * Math.PI/4;
+    x = CX + Math.cos(a) * R * vv;
+    y = CY + Math.sin(a) * R * vv;
+    var dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', x.toFixed(1));
+    dot.setAttribute('cy', y.toFixed(1));
+    dot.setAttribute('r', '3');
+    dot.setAttribute('fill', '#fb7185');
     svg.appendChild(dot);
   }
+
+  /* 标签 */
+  for(i=0;i<8;i++){
+    var dm = DIMS[i];
+    a = -Math.PI/2 + i * Math.PI/4;
+    var tx = CX + Math.cos(a) * (R + 26);
+    var ty = CY + Math.sin(a) * (R + 26);
+    var t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', tx.toFixed(1));
+    t.setAttribute('y', ty.toFixed(1));
+    t.setAttribute('fill', dm.color);
+    t.setAttribute('font-size', '10');
+    t.setAttribute('font-weight', '700');
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('dominant-baseline', 'middle');
+    t.textContent = dm.name + ' ' + p[dm.k];
+    svg.appendChild(t);
+  }
+
+  return svg;
 }
 
 function showResult(){
-  var p = pctOf();
-  var sys = judge(p);
-  var r = RESULTS[sys];
+  var mx = maxMap();
+  var p = {};
+  for(var k in scores){ p[k] = pctOf(k, mx); }
 
-  el('resName').innerText = sys;
-  el('resSub').innerText = r.sub;
-  el('resDesc').innerHTML = r.desc;
-  el('resHidden').innerHTML = r.hidden;
-  el('matchVal').innerText = r.match;
+  var res = judge(p);
 
-  var total = p.ZY + p.PB + p.YD + p.WN + p.LB + p.FJ + p.YY + p.DM;
-  var tn = el('totalNum');
-  var st = null;
-  function step(t){
-    if(!st){ st = t; }
-    var prog = Math.min((t-st)/1000, 1);
-    tn.innerText = Math.round(total * prog);
-    if(prog < 1){ requestAnimationFrame(step); }
+  el('resName').textContent = res.name;
+  el('resTag').textContent = res.tag;
+
+  var box = el('svgBox');
+  box.innerHTML = '';
+  box.appendChild(buildRadar(p));
+
+  var total = 0;
+  for(var k in p){ total += p[k]; }
+  total = Math.round(total / 800 * 400);
+  el('scoreNum').innerHTML = total + '<small> / 400</small>';
+
+  var g = '', b = '';
+  for(var i=0;i<DIMS.length;i++){
+    var d = DIMS[i];
+    var row = '<div class="mini-row"><span>' + d.name + '</span><b>' + p[d.k] + '</b></div>';
+    if(d.side === 'good'){ g += row; } else { b += row; }
   }
-  requestAnimationFrame(step);
+  el('goodRows').innerHTML = g;
+  el('badRows').innerHTML = b;
 
-  var td = '你的关系状态';
-  if(total >= 340){ td = '很满，你在关系里投入得比谁都快'; }
-  else if(total >= 260){ td = '偏高，你比你想的更在意对方'; }
-  else if(total >= 180){ td = '中间，你在拉扯里保持着自己的分寸'; }
-  else if(total >= 120){ td = '偏低，你留着很多没交出去'; }
-  else { td = '很低，你还没把自己放进去'; }
-  el('totalDesc').innerText = td;
+  el('resDesc').textContent = res.desc;
+  el('resHidden').textContent = res.hidden;
+  el('resMatch').textContent = res.match;
 
-  var gl = el('goodList');
-  var bl = el('badList');
-  gl.innerHTML = '';
-  bl.innerHTML = '';
-
-  for(var i=0;i<4;i++){
-    var g = DIMS[i];
-    var row1 = document.createElement('div');
-    row1.className = 'mini-row';
-    row1.innerHTML = '<span>' + g.name + '</span><b style="color:#fb7185">' + p[g.k] + '</b>';
-    gl.appendChild(row1);
-  }
-  for(var j=4;j<8;j++){
-    var b2 = DIMS[j];
-    var row2 = document.createElement('div');
-    row2.className = 'mini-row';
-    row2.innerHTML = '<span>' + b2.name + '</span><b style="color:#60a5fa">' + p[b2.k] + '</b>';
-    bl.appendChild(row2);
-  }
-
-  buildRadar(p);
   showPage('pageResult');
 }
 
 function restart(){
-  idx = 0; curPick = null;
-  for(var k in scores){ scores[k] = 0; }
+  idx = 0; picked = null;
+  scores = {ZY:0,PB:0,YD:0,WN:0,LB:0,FJ:0,YY:0,DM:0};
+  el('pwdInput').value = '';
+  el('pwdErr').textContent = '';
   showPage('pageCover');
 }
 
-el('btnStart').onclick = toPassword;
+function checkPwd(){
+  var v = el('pwdInput').value.replace(/\s/g,'');
+  if(v === CORRECT_PWD){
+    el('pwdErr').textContent = '';
+    idx = 0; picked = null;
+    scores = {ZY:0,PB:0,YD:0,WN:0,LB:0,FJ:0,YY:0,DM:0};
+    render();
+    showPage('pageQuiz');
+  } else {
+    el('pwdErr').textContent = '密码不对';
+  }
+}
+
+el('btnStart').onclick = function(){ showPage('pagePwd'); };
 el('btnPwd').onclick = checkPwd;
 el('btnNext').onclick = next;
 el('btnRestart').onclick = restart;
+
 el('pwdInput').addEventListener('keydown', function(e){
   if(e.key === 'Enter' || e.keyCode === 13){ checkPwd(); }
 });
 </script>
 </body>
 </html>
-</script>
