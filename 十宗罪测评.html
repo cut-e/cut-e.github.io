@@ -3,85 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>关系十宗罪 · 人性深处的暗面</title>
+<title>关系十宗罪</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{
-  font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;
-  background:#0b0b10;
-  color:#e8e8f0;
-  min-height:100vh;
-  overflow-x:hidden;
-}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:#0b0b10;color:#e8e8f0;min-height:100vh;overflow-x:hidden;}
 .wrap{max-width:520px;margin:0 auto;padding:0 20px;}
 .page{display:none;}
 .page.active{display:block;}
-
-/* 封面 */
-#pageCover{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:60px 24px;
-  background:radial-gradient(circle at 50% 30%,#2a0d14 0%,#0b0b10 70%);
-}
-.cover-tag{
-  font-size:11px;
-  letter-spacing:4px;
-  color:#8a4a56;
-  margin-bottom:28px;
-  text-transform:uppercase;
-}
-.cover-title{
-  font-size:42px;
-  font-weight:800;
-  line-height:1.25;
-  letter-spacing:2px;
-  background:linear-gradient(135deg,#ff5a6e 0%,#b0303f 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  margin-bottom:18px;
-}
-.cover-sub{
-  font-size:15px;
-  color:#7a7a90;
-  line-height:1.9;
-  margin-bottom:12px;
-}
-.cover-line{
-  width:40px;height:2px;
-  background:linear-gradient(90deg,#ff5a6e,transparent);
-  margin:24px 0;
-}
-.cover-meta{
-  font-size:12px;
-  color:#5a5a70;
-  letter-spacing:1px;
-  margin-bottom:48px;
-}
-.btn-start{
-  display:inline-block;
-  padding:15px 52px;
-  border-radius:999px;
-  background:linear-gradient(135deg,#ff5a6e,#c22840);
-  color:#fff;
-  font-size:16px;
-  font-weight:700;
-  letter-spacing:2px;
-  border:none;
-  box-shadow:0 8px 28px rgba(255,90,110,.28);
-  cursor:pointer;
-}
-.cover-foot{
-  margin-top:44px;
-  font-size:11px;
-  color:#3a3a4d;
-  letter-spacing:.5px;
-}
+#pageCover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 24px;background:radial-gradient(circle at 50% 30%,#2a0d14 0%,#0b0b10 70%);}
+.cover-tag{font-size:11px;letter-spacing:4px;color:#8a4a56;margin-bottom:28px;}
+.cover-title{font-size:42px;font-weight:800;line-height:1.25;letter-spacing:2px;background:linear-gradient(135deg,#ff5a6e,#b0303f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:18px;}
+.cover-sub{font-size:15px;color:#7a7a90;line-height:1.9;margin-bottom:12px;}
+.cover-line{width:40px;height:2px;background:linear-gradient(90deg,#ff5a6e,transparent);margin:24px 0;}
+.cover-meta{font-size:12px;color:#5a5a70;margin-bottom:48px;}
+.btn-start{display:inline-block;padding:15px 52px;border-radius:999px;background:linear-gradient(135deg,#ff5a6e,#c22840);color:#fff;font-size:16px;font-weight:700;letter-spacing:2px;border:none;box-shadow:0 8px 28px rgba(255,90,110,.28);cursor:pointer;}
+.cover-foot{margin-top:44px;font-size:11px;color:#3a3a4d;}
+.pwd-box{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 32px;text-align:center;}
+.pwd-title{font-size:22px;font-weight:700;margin-bottom:12px;}
+.pwd-label{font-size:12px;color:#6a6a80;margin-bottom:22px;}
+.pwd-input{width:180px;padding:14px 0;background:transparent;border:none;border-bottom:2px solid #2e2e3e;color:#ff5a6e;font-size:28px;letter-spacing:14px;text-align:center;outline:none;font-weight:700;}
+.pwd-btn{margin-top:34px;padding:13px 48px;border-radius:999px;background:linear-gradient(135deg,#ff5a6e,#c22840);color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;}
+.pwd-err{margin-top:16px;font-size:12px;color:#ff5a6e;height:16px;}
+.quiz-head{padding:38px 0 0;}
+.quiz-prog{font-size:12px;color:#6a6a80;margin-bottom:12px;}
+.quiz-bar{height:3px;background:#1c1c28;border-radius:2px;overflow:hidden;}
+.quiz-bar-in{height:100%;width:0;background:linear-gradient(90deg,#ff5a6e,#c22840);transition:width .35s ease;}
+.quiz-q{padding:44px 0 30px;font-size:19px;line-height:1.85;font-weight:600;min-height:170px;}
+.quiz-opt{margin-bottom:30px;}
+.opt{padding:17px 20px;margin-bottom:11px;background:#14141c;border:1px solid #23232f;border-radius:13px;font-size:14.5px;line-height:1.65;color:#c8c8d8;cursor:pointer;transition:all .18s ease;}
+.opt.sel{background:#2a1018;border-color:#ff5a6e;color:#fff;}
+.quiz-next{width:100%;padding:15px;border-radius:13px;border:none;background:linear-gradient(135deg,#ff5a6e,#c22840);color:#fff;font-size:15px;font-weight:700;opacity:.32;cursor:not-allowed;transition:opacity .25s;}
+.quiz-next.on{opacity:1;cursor:pointer;}
+#pageResult{padding-top:40px;padding-bottom:50px;}
+.res-head{text-align:center;margin-bottom:26px;}
+.res-tag{font-size:10.5px;letter-spacing:4px;color:#8a4a56;margin-bottom:16px;}
+.res-total{font-size:64px;font-weight:800;line-height:1;background:linear-gradient(135deg,#ff5a6e,#b0303f);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.res-total-label{font-size:11.5px;color:#5a5a70;margin-top:10px;}
+.res-type{text-align:center;font-size:25px;font-weight:800;letter-spacing:3px;margin-bottom:10px;color:#ff5a6e;}
+.res-type-desc{text-align:center;font-size:13.5px;color:#8a8aa0;line-height:1.85;margin-bottom:28px;}
+.card{background:#12121a;border:1px solid #1e1e2a;border-radius:16px;padding:22px 20px;margin-bottom:15px;}
+.card-title{font-size:11.5px;color:#6a6a80;letter-spacing:2.5px;margin-bottom:16px;font-weight:600;}
+.crime-name{font-size:26px;font-weight:800;color:#ff5a6e;letter-spacing:4px;margin-bottom:10px;}
+.crime-line{font-size:14px;color:#e0e0ec;line-height:1.8;font-style:italic;margin-bottom:14px;padding-left:12px;border-left:2px solid #ff5a6e;}
+.crime-desc{font-size:13.5px;color:#9a9ab0;line-height:1.95;}
+.acc-item{padding:11px 0;border-bottom:1px solid #1a1a24;font-size:13.5px;line-height:1.8;color:#9a9ab0;}
+.acc-name{color:#ff8a98;font-weight:700;margin-right:8px;}
+.bar-row{margin-bottom:13px;}
+.bar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:#7a7a90;}
+.bar-bg{height:7px;background:#1a1a24;border-radius:4px;overflow:hidden;}
+.bar-in{height:100%;border-radius:4px;}
+.bar-in.hot{background:linear-gradient(90deg,#ff5a6e,#c22840);}
+.bar-in.cold{background:linear-gradient(90deg,#3a3a52,#2a2a3e);}
+.verdict{font-size:14px;line-height:2.05;color:#b8b8cc;white-space:pre-line;}
+.btn-restart{width:100%;margin-top:26px;padding:14px;border-radius:13px;border:1px solid #2a2a3a;background:transparent;color:#8a8aa0;font-size:14px;cursor:pointer;}
+.foot{text-align:center;font-size:11px;color:#3a3a4d;margin-top:22px;line-height:1.8;}
 </style>
 </head>
 <body>
@@ -92,9 +67,10 @@ body{
   <div class="cover-line"></div>
   <div class="cover-sub">傲慢 · 嫉妒 · 暴怒 · 懒惰 · 贪婪<br>暴食 · 色欲 · 欺骗 · 掌控 · 冷漠</div>
   <div class="cover-meta">40 道题 · 10 宗罪 · 约 5 分钟</div>
-  <button class="btn-start" onclick="showPage('pagePwd')">开始受审</button>
+  <button class="btn-start" id="btnStart">开始受审</button>
   <div class="cover-foot">答完会给你一份罪状书</div>
 </div>
+
 <div class="page" id="pagePwd">
   <div class="pwd-box">
     <div class="pwd-title">输入访问密码</div>
@@ -152,189 +128,29 @@ body{
   <div class="foot" style="margin-top:8px;color:#3a3a4d;">© 小游戏的店铺7667 · 原创内容 禁止搬运</div>
 </div>
 </div>
-<style>
-/* 密码页 */
-.pwd-box{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  padding:0 32px;
-  text-align:center;
-}
-.pwd-title{font-size:22px;font-weight:700;margin-bottom:12px;letter-spacing:1px;}
-.pwd-label{font-size:12px;color:#6a6a80;letter-spacing:2px;margin-bottom:22px;}
-.pwd-input{
-  width:180px;
-  padding:14px 0;
-  background:transparent;
-  border:none;
-  border-bottom:2px solid #2e2e3e;
-  color:#ff5a6e;
-  font-size:28px;
-  letter-spacing:14px;
-  text-align:center;
-  outline:none;
-  font-weight:700;
-}
-.pwd-input::placeholder{color:#2e2e3e;letter-spacing:8px;}
-.pwd-btn{
-  margin-top:34px;
-  padding:13px 48px;
-  border-radius:999px;
-  background:linear-gradient(135deg,#ff5a6e,#c22840);
-  color:#fff;font-size:15px;font-weight:700;
-  border:none;letter-spacing:2px;
-  box-shadow:0 8px 26px rgba(255,90,110,.25);
-  cursor:pointer;
-}
-.pwd-err{margin-top:16px;font-size:12px;color:#ff5a6e;height:16px;letter-spacing:1px;}
-
-/* 答题页 */
-.quiz-head{padding:38px 0 0;}
-.quiz-prog{font-size:12px;color:#6a6a80;letter-spacing:2px;margin-bottom:12px;}
-.quiz-bar{height:3px;background:#1c1c28;border-radius:2px;overflow:hidden;}
-.quiz-bar-in{height:100%;width:0;background:linear-gradient(90deg,#ff5a6e,#c22840);transition:width .35s ease;}
-.quiz-q{
-  padding:44px 0 30px;
-  font-size:19px;
-  line-height:1.85;
-  font-weight:600;
-  min-height:170px;
-  letter-spacing:.5px;
-}
-.quiz-opt{margin-bottom:30px;}
-.opt{
-  padding:17px 20px;
-  margin-bottom:11px;
-  background:#14141c;
-  border:1px solid #23232f;
-  border-radius:13px;
-  font-size:14.5px;
-  line-height:1.65;
-  color:#c8c8d8;
-  cursor:pointer;
-  transition:all .18s ease;
-}
-.opt.sel{
-  background:#2a1018;
-  border-color:#ff5a6e;
-  color:#fff;
-  box-shadow:0 0 0 1px rgba(255,90,110,.35);
-}
-.quiz-next{
-  width:100%;
-  padding:15px;
-  border-radius:13px;
-  border:none;
-  background:linear-gradient(135deg,#ff5a6e,#c22840);
-  color:#fff;font-size:15px;font-weight:700;letter-spacing:2px;
-  opacity:.32;
-  cursor:not-allowed;
-  transition:opacity .25s;
-}
-.quiz-next.on{opacity:1;cursor:pointer;box-shadow:0 8px 26px rgba(255,90,110,.25);}
-
-/* 结果页 */
-#pageResult{padding-top:40px;padding-bottom:50px;}
-.res-head{text-align:center;margin-bottom:26px;}
-.res-tag{font-size:10.5px;letter-spacing:4px;color:#8a4a56;margin-bottom:16px;}
-.res-total{
-  font-size:64px;font-weight:800;line-height:1;
-  background:linear-gradient(135deg,#ff5a6e,#b0303f);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.res-total-label{font-size:11.5px;color:#5a5a70;letter-spacing:1.5px;margin-top:10px;}
-.res-type{
-  text-align:center;font-size:25px;font-weight:800;letter-spacing:3px;
-  margin-bottom:10px;color:#ff5a6e;
-}
-.res-type-desc{
-  text-align:center;font-size:13.5px;color:#8a8aa0;line-height:1.85;
-  margin-bottom:28px;padding:0 6px;
-}
-.card{
-  background:#12121a;
-  border:1px solid #1e1e2a;
-  border-radius:16px;
-  padding:22px 20px;
-  margin-bottom:15px;
-}
-.card-title{
-  font-size:11.5px;color:#6a6a80;letter-spacing:2.5px;
-  margin-bottom:16px;font-weight:600;
-}
-.crime-name{
-  font-size:26px;font-weight:800;color:#ff5a6e;
-  letter-spacing:4px;margin-bottom:10px;
-}
-.crime-line{
-  font-size:14px;color:#e0e0ec;line-height:1.8;
-  font-style:italic;margin-bottom:14px;
-  padding-left:12px;border-left:2px solid #ff5a6e;
-}
-.crime-desc{font-size:13.5px;color:#9a9ab0;line-height:1.95;}
-.accomplice{margin-top:-4px;}
-.acc-item{
-  padding:11px 0;
-  border-bottom:1px solid #1a1a24;
-  font-size:13.5px;
-  line-height:1.8;
-  color:#9a9ab0;
-}
-.acc-item:last-child{border-bottom:none;}
-.acc-name{color:#ff8a98;font-weight:700;margin-right:8px;letter-spacing:1px;}
-
-/* 条形图 */
-.bars{}
-.bar-row{margin-bottom:13px;}
-.bar-top{
-  display:flex;justify-content:space-between;
-  font-size:12px;margin-bottom:6px;color:#7a7a90;
-}
-.bar-top .bname{letter-spacing:1px;}
-.bar-top .bval{color:#a0a0b8;font-weight:600;}
-.bar-bg{height:7px;background:#1a1a24;border-radius:4px;overflow:hidden;}
-.bar-in{height:100%;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.3,1);}
-.bar-in.hot{background:linear-gradient(90deg,#ff5a6e,#c22840);}
-.bar-in.cold{background:linear-gradient(90deg,#3a3a52,#2a2a3e);}
-
-.verdict{font-size:14px;line-height:2.05;color:#b8b8cc;white-space:pre-line;}
-.btn-restart{
-  width:100%;margin-top:26px;padding:14px;
-  border-radius:13px;border:1px solid #2a2a3a;
-  background:transparent;color:#8a8aa0;
-  font-size:14px;letter-spacing:2px;cursor:pointer;
-}
-.foot{
-  text-align:center;font-size:11px;color:#3a3a4d;
-  margin-top:22px;letter-spacing:.5px;line-height:1.8;
-}
-</style>
 
 <script>
 var CORRECT_PWD = "8888";
 
 var DIMS = [
-  {k:'AM', name:'傲慢', color:'#ff5a6e'},
-  {k:'JD', name:'嫉妒', color:'#ff6e8a'},
-  {k:'BN', name:'暴怒', color:'#e6455c'},
-  {k:'LD', name:'懒惰', color:'#8a6e9e'},
-  {k:'TL', name:'贪婪', color:'#d4903a'},
-  {k:'BS', name:'暴食', color:'#b8862f'},
-  {k:'SY', name:'色欲', color:'#c94a8a'},
-  {k:'QP', name:'欺骗', color:'#5a8ab0'},
-  {k:'ZK', name:'掌控', color:'#7a5ac0'},
-  {k:'LM', name:'冷漠', color:'#4a6a8a'}
+  {k:'AM', name:'傲慢'},
+  {k:'JD', name:'嫉妒'},
+  {k:'BN', name:'暴怒'},
+  {k:'LD', name:'懒惰'},
+  {k:'TL', name:'贪婪'},
+  {k:'BS', name:'暴食'},
+  {k:'SY', name:'色欲'},
+  {k:'QP', name:'欺骗'},
+  {k:'ZK', name:'掌控'},
+  {k:'LM', name:'冷漠'}
 ];
 
 var QS = [
 {q:'Ta在你面前说错了一个事实，你会',o:[
- {t:'当场纠正，说错了就是说错了，谁的脸面都不重要',s:{AM:3,BM:0,BN:1}},
+ {t:'当场纠正，说错了就是说错了，谁的脸面都不重要',s:{AM:3,BN:1}},
  {t:'心里记下，等下找个机会让Ta自己意识到',s:{AM:2,ZK:2}},
  {t:'算了，跟我没关系，说错就说错',s:{LM:2,LD:1}},
- {t:'笑一下就过去了，人都会说错',s:{LM:0,BS:1}}
+ {t:'笑一下就过去了，人都会说错',s:{BS:1}}
 ]},
 {q:'你答应了一件事，后来不想做了',o:[
  {t:'硬着头皮做完，说出去的话就得算',s:{}},
@@ -354,7 +170,7 @@ var QS = [
  {t:'直接说你是不是不想理我，问清楚',s:{BN:2,JD:2}},
  {t:'回就回，不回拉倒，我干我的事',s:{LM:2,AM:1}}
 ]},
-{q:'有人在你面夸Ta，说Ta比你能干',o:[
+{q:'有人在你面前夸Ta，说Ta比你能干',o:[
  {t:'笑一下，心里把这句记下来了',s:{AM:3,JD:2}},
  {t:'嗯，我也不是比不了，只是没机会',s:{AM:2,TL:1}},
  {t:'当场说点什么，把话头拉回来',s:{AM:2,BN:1,ZK:1}},
@@ -363,7 +179,7 @@ var QS = [
 {q:'饭桌上，有人吃的东西比你好，你没吃到',o:[
  {t:'心里不舒服，凭什么他吃得好',s:{JD:2,TL:2,BS:2}},
  {t:'我会想办法弄到一份，不甘心',s:{TL:3,BS:2}},
- {t:'无所谓，我吃我的',s:{BS:0,LM:1}},
+ {t:'无所谓，我吃我的',s:{}},
  {t:'看着就烦，这人怎么这么会占便宜',s:{BN:2,LM:1}}
 ]},
 {q:'Ta惹你不高兴，你还没发作',o:[
@@ -374,12 +190,12 @@ var QS = [
 ]},
 {q:'重要的事，明明说好了一起做，Ta没动',o:[
  {t:'算了，我也懒得动了',s:{LD:3}},
- {t:'我自己干完，然后告诉Ta是我干的',s:{AM:2,ZK:2,LD:0}},
+ {t:'我自己干完，然后告诉Ta是我干的',s:{AM:2,ZK:2}},
  {t:'我不干，等Ta先动',s:{LD:2,ZK:2}},
  {t:'我去催，催到Ta动为止',s:{ZK:3,BN:2}}
 ]},
 {q:'Ta最近不太回消息，你觉得',o:[
- {t:'肯定是它，我得找出来是什么',s:{JD:3,ZK:2}},
+ {t:'肯定是别人，我得找出来是谁',s:{JD:3,ZK:2}},
  {t:'我也冷一下，看谁先急',s:{ZK:3,JD:1}},
  {t:'无所谓，正好清静',s:{LM:3}},
  {t:'直接问，把话说清楚',s:{BN:2,JD:1}}
@@ -393,8 +209,8 @@ var QS = [
 {q:'Ta批评你，说得挺准',o:[
  {t:'嘴上认，心里不服',s:{AM:3}},
  {t:'我说几句，把Ta的话堵回去',s:{AM:2,BN:2}},
- {t:'我会难过，但不说什么',s:{LM:2,QV:0}},
- {t:'我听得进去，能改就改',s:{BS:0,LM:0}}
+ {t:'我会难过，但不说什么',s:{LM:2}},
+ {t:'我听得进去，能改就改',s:{BS:1}}
 ]},
 {q:'一群人聊天，话题全在Ta身上',o:[
  {t:'我会找机会把话头带到我这',s:{AM:3,ZK:1}},
@@ -424,7 +240,7 @@ var QS = [
  {t:'我答应了，然后拖着',s:{LD:3,QP:2}},
  {t:'我说我忙，其实我不忙',s:{QP:3,LD:1}},
  {t:'我直接说不方便',s:{AM:2,LM:1}},
- {t:'我会帮，答应了就做',s:{BS:0}}
+ {t:'我会帮，答应了就做',s:{BS:1}}
 ]},
 {q:'你正在做一件重要的事，外面很吵',o:[
  {t:'我会出去让人安静，不退让',s:{BN:3,AM:2}},
@@ -442,7 +258,7 @@ var QS = [
  {t:'我眼睛会飘过去，哪怕只看一眼',s:{JD:3,ZK:1}},
  {t:'我会忍不住去看，看完整条',s:{JD:3,ZK:2,QP:1}},
  {t:'我不看，但我心里会猜',s:{JD:2}},
- {t:'我根本不care谁找Ta',s:{LM:2}}
+ {t:'我根本不在意谁找Ta',s:{LM:2}}
 ]},
 {q:'你被人当面否定了',o:[
  {t:'我会当场回击，不让人说完',s:{BN:3,AM:2}},
@@ -460,7 +276,7 @@ var QS = [
  {t:'我会拿，只要没人知道',s:{TL:3,QP:2}},
  {t:'我会想办法，但会留一手',s:{TL:2,QP:2,ZK:1}},
  {t:'我不会拿，但我会一直惦记',s:{TL:2,BS:1}},
- {t:'不拿，这没得商量',s:{BS:0}}
+ {t:'不拿，这没得商量',s:{}}
 ]},
 {q:'Ta跟你说了Ta的一个秘密，让你别说',o:[
  {t:'我守住了，一个字没说',s:{}},
@@ -484,24 +300,24 @@ var QS = [
  {t:'我还是会陪，但我会敷衍',s:{QP:2,LD:2}},
  {t:'我说我很累，但心里其实是不想',s:{QP:3,LD:1}},
  {t:'我会陪，但我会把情绪摆出来',s:{BN:1,ZK:1}},
- {t:'我会陪，陪到底',s:{BS:0}}
+ {t:'我会陪，陪到底',s:{BS:1}}
 ]},
 {q:'Ta要求你说明一件你不想说的事',o:[
  {t:'我绕开，说点别的',s:{QP:3}},
  {t:'我说了，但只说一半',s:{QP:3,ZK:1}},
  {t:'我会发火，问Ta凭什么问',s:{BN:3,AM:2}},
- {t:'我说了，说不清我也不编',s:{QP:0,LM:1}}
+ {t:'我说了，说不清我也不编',s:{LM:1}}
 ]},
 {q:'你做的事被Ta发现了',o:[
  {t:'我先否认，否认到底',s:{QP:3,AM:2}},
  {t:'我承认，但推一半责任给Ta',s:{AM:2,QP:2,ZK:1}},
- {t:'我承认，全部认下',s:{AM:0}},
+ {t:'我承认，全部认下',s:{}},
  {t:'我不说话，等Ta说',s:{LM:3,QP:1}}
 ]},
 {q:'你跟Ta意见不同，Ta很坚持',o:[
  {t:'我会压住Ta，让Ta听我的',s:{ZK:3,AM:2}},
  {t:'我会吵到Ta服为止',s:{BN:3,AM:2}},
- {t:'我不吵了，我按我的做，表面上随Ta',s:{QP:2,ZK:2,LD:1}},
+ {t:'我不吵了，我按我的做，表面上随Ta',s:{QP:2,ZK:2}},
  {t:'我听完，能改就改',s:{BS:1}}
 ]},
 {q:'有人在背后议论你',o:[
@@ -536,7 +352,7 @@ var QS = [
 ]},
 {q:'一件事，你可以慢慢做，也可以一下做完',o:[
  {t:'我拖着，反正不急',s:{LD:3}},
- {t:'我一下做完，但做完要有人知道',s:{AM:2,LD:0}},
+ {t:'我一下做完，但做完要有人知道',s:{AM:2}},
  {t:'我先玩一会儿，最后赶',s:{LD:3,BS:1}},
  {t:'我按计划做',s:{}}
 ]},
@@ -550,7 +366,7 @@ var QS = [
  {t:'我当场说回去，开玩笑也得有底线',s:{BN:2,AM:1}},
  {t:'我笑一下，但会一直记得',s:{JD:2,QP:1}},
  {t:'我什么都不说，然后不理Ta',s:{LM:3,ZK:1}},
- {t:'我自己也有问题，算了吧',s:{BS:0,LM:0}}
+ {t:'我自己也有问题，算了吧',s:{}}
 ]},
 {q:'一段关系里，你最不愿意做的',o:[
  {t:'先说“我错了”',s:{AM:3}},
@@ -579,6 +395,7 @@ var QS = [
 ];
 </script>
 
+
 <script>
 var idx = 0;
 var picked = null;
@@ -593,7 +410,12 @@ function showPage(id){
   window.scrollTo(0,0);
 }
 
-/* 密码 */
+/* 封面按钮 */
+el('btnStart').onclick = function(){
+  showPage('pagePwd');
+};
+
+/* 密码按钮 */
 el('btnPwd').onclick = function(){
   var v = el('pwdInput').value;
   if(v === CORRECT_PWD){
@@ -606,9 +428,6 @@ el('btnPwd').onclick = function(){
   }else{
     el('pwdErr').textContent = '密码不对';
   }
-};
-el('pwdInput').onkeydown = function(e){
-  if(e.key === 'Enter'){ el('btnPwd').click(); }
 };
 
 /* 渲染题目 */
@@ -662,7 +481,7 @@ el('btnNext').onclick = function(){
   }
 };
 
-/* 每题该维度最高分累加，得到理论满分 */
+/* 每题该维度最高分累加 */
 function maxMap(){
   var m = {AM:0,JD:0,BN:0,LD:0,TL:0,BS:0,SY:0,QP:0,ZK:0,LM:0};
   for(var i=0;i<QS.length;i++){
@@ -681,23 +500,20 @@ function maxMap(){
 
 function pctOf(raw, max){
   var v = Math.round(raw / max * 100);
-  if(v < 2) v = 2;
+  if(v < 3) v = 3;
   if(v > 100) v = 100;
   return v;
 }
 
 /* 判型 */
-function judgeType(p, total){
-  var AM=p.AM, JD=p.JD, BN=p.BN, LD=p.LD, TL=p.TL;
-  var BS=p.BS, SY=p.SY, QP=p.QP, ZK=p.ZK, LM=p.LM;
-
-  var gong = (BN + AM + ZK) / 3;
-  var suo = (TL + BS + LD) / 3;
-  var tao = (QP + LM + LD) / 3;
-  var zhan = (JD + ZK + SY) / 3;
+function judgeType(p){
+  var gong = (p.BN + p.AM + p.ZK) / 3;
+  var suo  = (p.TL + p.BS + p.LD) / 3;
+  var tao  = (p.QP + p.LM + p.LD) / 3;
+  var zhan = (p.JD + p.ZK + p.SY) / 3;
 
   var max = Math.max(gong, suo, tao, zhan);
-  if(max < 45) return 'SPARE';
+  if(max < 40) return 'SPARE';
   if(max === gong) return 'GONG';
   if(max === suo) return 'SUO';
   if(max === tao) return 'TAO';
@@ -705,49 +521,34 @@ function judgeType(p, total){
 }
 
 var TYPES = {
-  GONG: {
-    name:'攻击型',
-    desc:'你的罪都长着牙。你不藏情绪，谁碰你，你就咬回去。'
-  },
-  SUO: {
-    name:'索取型',
-    desc:'你的罪都长着嘴。你要的从来不嫌多，给的时候却容易手紧。'
-  },
-  TAO: {
-    name:'逃避型',
-    desc:'你的罪都长着脚。你不正面冲，你绕、你躲、你留后路。'
-  },
-  ZHAN: {
-    name:'占有型',
-    desc:'你的罪都长着眼。你要看得见、抓得牢，看不见就心慌。'
-  },
-  SPARE: {
-    name:'近乎无罪',
-    desc:'十宗罪在你身上都很淡。不是你没有，是你压得住。'
-  }
+  GONG:{name:'攻击型', desc:'你的罪都长着牙。你不藏情绪，谁碰你，你就咬回去。'},
+  SUO:{name:'索取型', desc:'你的罪都长着嘴。你要的从来不嫌多，给的时候却容易手紧。'},
+  TAO:{name:'逃避型', desc:'你的罪都长着脚。你不正面冲，你绕、你躲、你留后路。'},
+  ZHAN:{name:'占有型', desc:'你的罪都长着眼。你要看得见、抓得牢，看不见就心慌。'},
+  SPARE:{name:'近乎无罪', desc:'十宗罪在你身上都很淡。不是你没有，是你压得住。'}
 };
 
 var CRIMES = {
-  AM: {name:'傲慢', line:'“错了也不认，认了也是别人先错。”',
-       desc:'你最不能忍的是被人看低。哪怕你心里知道对方说得对，嘴上也要顶回去。你要的不是道理，是别输。'},
-  JD: {name:'嫉妒', line:'“我不要你只属于我，我要你没有别人。”',
-       desc:'你算得很清楚——Ta跟谁走得近、回了谁的消息、今天笑给谁看。你不是想折磨谁，你是怕自己不够重要。'},
-  BN: {name:'暴怒', line:'“我嗓门一高，就没人敢再问第二句。”',
-       desc:'你的火来得很快，事后也常后悔。可下一次你还是先炸，因为你发现发火有用，别人会让步。'},
-  LD: {name:'懒惰', line:'“不急，还有时间。”——你最常说也最常骗自己的话。',
-       desc:'你不是做不成，你是先不动。你把该做的事往后推，推到别人替你做，或者推到不用做了。'},
-  TL: {name:'贪婪', line:'“我只要再多一点。”——这个“一点”从来没有尽头。',
-       desc:'你要的东西总是比现在多一样。你擅长看到别人有的，然后觉得自己也该有。'},
-  BS: {name:'暴食', line:'“对我好的人，我会一直吃，吃到Ta没有为止。”',
-       desc:'不是吃，是把别人的好当成了理所当然。你不太算自己付出了多少，只记得自己没得到够。'},
-  SY: {name:'色欲', line:'“我想要的是现在，不是以后。”',
-       desc:'你要的是当下的热度，不是长久的责任。热闹过去了，你走得比谁都快。'},
-  QP: {name:'欺骗', line:'“我没说谎，我只是没说全。”',
-       desc:'你最擅长的话术是“我没骗你”。你把藏起来的部分叫“没说”，把绕过去的叫“不必说”。'},
-  ZK: {name:'掌控', line:'“我不是不信你，我是不习惯事情不在我手里。”',
-       desc:'你要知道每一步、每个人、每个结果。控制让你有安全感，可别人在你身边会觉得喘不上气。'},
-  LM: {name:'冷漠', line:'“Ta难受的时候，我正好很忙。”',
-       desc:'你不是没有感情，你是把感情收起来。你不吵不闹，但你也从不真的靠近。'}
+  AM:{name:'傲慢', line:'“错了也不认，认了也是别人先错。”',
+      desc:'你最不能忍的是被人看低。哪怕你心里知道对方说得对，嘴上也要顶回去。你要的不是道理，是别输。'},
+  JD:{name:'嫉妒', line:'“我不要你只属于我，我要你没有别人。”',
+      desc:'你算得很清楚——Ta跟谁走得近、回了谁的消息、今天笑给谁看。你不是想折磨谁，你是怕自己不够重要。'},
+  BN:{name:'暴怒', line:'“我嗓门一高，就没人敢再问第二句。”',
+      desc:'你的火来得很快，事后也常后悔。可下一次你还是先炸，因为你发现发火有用，别人会让步。'},
+  LD:{name:'懒惰', line:'“不急，还有时间。”——你最常说也最常骗自己的话。',
+      desc:'你不是做不成，你是先不动。你把该做的事往后推，推到别人替你做，或者推到不用做了。'},
+  TL:{name:'贪婪', line:'“我只要再多一点。”——这个“一点”从来没有尽头。',
+      desc:'你要的东西总是比现在多一样。你擅长看到别人有的，然后觉得自己也该有。'},
+  BS:{name:'暴食', line:'“对我好的人，我会一直吃，吃到Ta没有为止。”',
+      desc:'不是吃，是把别人的好当成了理所当然。你不太算自己付出了多少，只记得自己没得到够。'},
+  SY:{name:'色欲', line:'“我想要的是现在，不是以后。”',
+      desc:'你要的是当下的热度，不是长久的责任。热闹过去了，你走得比谁都快。'},
+  QP:{name:'欺骗', line:'“我没说谎，我只是没说全。”',
+      desc:'你最擅长的话术是“我没骗你”。你把藏起来的部分叫“没说”，把绕过去的叫“不必说”。'},
+  ZK:{name:'掌控', line:'“我不是不信你，我是不习惯事情不在我手里。”',
+      desc:'你要知道每一步、每个人、每个结果。控制让你有安全感，可别人在你身边会觉得喘不上气。'},
+  LM:{name:'冷漠', line:'“Ta难受的时候，我正好很忙。”',
+      desc:'你不是没有感情，你是把感情收起来。你不吵不闹，但你也从不真的靠近。'}
 };
 
 function buildResult(){
@@ -755,31 +556,26 @@ function buildResult(){
   var p = {};
   for(var k in scores){ p[k] = pctOf(scores[k], mm[k]); }
 
-  /* 排序 */
   var arr = [];
   for(var k2 in p){ arr.push({k:k2, v:p[k2]}); }
   arr.sort(function(a,b){ return b.v - a.v; });
 
-  /* 总分 */
   var total = 0;
   for(var i=0;i<arr.length;i++){ total += arr[i].v; }
   total = Math.round(total);
 
   el('resTotal').textContent = total;
 
-  var tkey = judgeType(p, total);
-  var t = TYPES[tkey];
+  var t = TYPES[judgeType(p)];
   el('resType').textContent = t.name;
   el('resTypeDesc').textContent = t.desc;
 
-  /* 主犯 */
   var main = arr[0];
   var c = CRIMES[main.k];
   el('crimeName').textContent = c.name + ' · ' + main.v;
   el('crimeLine').textContent = c.line;
   el('crimeDesc').textContent = c.desc;
 
-  /* 从犯 */
   var acc = el('accList');
   acc.innerHTML = '';
   for(var j=1;j<=3;j++){
@@ -791,23 +587,20 @@ function buildResult(){
     acc.appendChild(d);
   }
 
-  /* 条形图 */
   var box = el('barsBox');
   box.innerHTML = '';
+  var nameMap = {};
+  for(var q=0;q<DIMS.length;q++){ nameMap[DIMS[q].k] = DIMS[q].name; }
   for(var n=0;n<arr.length;n++){
     var it = arr[n];
-    var dim = null;
-    for(var q=0;q<DIMS.length;q++){ if(DIMS[q].k === it.k){ dim = DIMS[q]; } }
     var row = document.createElement('div');
     row.className = 'bar-row';
     row.innerHTML =
-      '<div class="bar-top"><span class="bname">' + dim.name + '</span>' +
-      '<span class="bval">' + it.v + '</span></div>' +
+      '<div class="bar-top"><span>' + nameMap[it.k] + '</span><span>' + it.v + '</span></div>' +
       '<div class="bar-bg"><div class="bar-in ' + (it.v>=60?'hot':'cold') + '" style="width:' + it.v + '%"></div></div>';
     box.appendChild(row);
   }
 
-  /* 宣判 */
   var vtext = '';
   if(total >= 700){
     vtext = '你身上那十条，几乎都在跑。\n\n你不是坏人，你是把怕演成了刺。\n\n你所有的掌控、嘲讽、发作和冷落，底下都埋着同一句没说出口的话：别丢下我。\n\n你有救，但得先从一句真话开始——不是“我没错”，是“我怕”。';
@@ -831,5 +624,6 @@ el('btnRestart').onclick = function(){
   showPage('pageCover');
 };
 </script>
+
 </body>
 </html>
